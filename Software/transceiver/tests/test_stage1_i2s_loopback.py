@@ -81,12 +81,12 @@ def generate_test_wav(path: str, rate: int, duration_s: float = 1.5) -> tuple[li
     # Two orthogonal deterministic tones so channel swap/MSB truncation show up clearly.
     f_i = 1000.0
     f_q = 2300.0
-    scale = int(0.4 * ((1 << 23) - 1))
+    scale = int(0.4 * ((1 << 15) - 1))
     i_vals: list[int] = []
     q_vals: list[int] = []
     with wave.open(path, "wb") as wf:
         wf.setnchannels(2)
-        wf.setsampwidth(3)
+        wf.setsampwidth(2)
         wf.setframerate(rate)
         buf = bytearray()
         for n in range(n_frames):
@@ -94,23 +94,17 @@ def generate_test_wav(path: str, rate: int, duration_s: float = 1.5) -> tuple[li
             vq = int(scale * math.cos(2.0 * math.pi * f_q * n / rate))
             i_vals.append(vi)
             q_vals.append(vq)
-            buf.extend(struct.pack("<i", vi)[:3])
-            buf.extend(struct.pack("<i", vq)[:3])
+            buf.extend(struct.pack("<hh", vi, vq))
         wf.writeframes(bytes(buf))
     return i_vals, q_vals
 
 
-def unpack_s24_3le(raw: bytes) -> tuple[list[int], list[int]]:
+def unpack_s16_le(raw: bytes) -> tuple[list[int], list[int]]:
     i_ch: list[int] = []
     q_ch: list[int] = []
-    frame_bytes = 6
+    frame_bytes = 4
     n_frames = len(raw) // frame_bytes
-    for idx in range(n_frames):
-        off = idx * frame_bytes
-        b_i = raw[off : off + 3]
-        b_q = raw[off + 3 : off + 6]
-        vi = int.from_bytes(b_i + (b"\xff" if (b_i[2] & 0x80) else b"\x00"), "little", signed=True)
-        vq = int.from_bytes(b_q + (b"\xff" if (b_q[2] & 0x80) else b"\x00"), "little", signed=True)
+    for vi, vq in struct.iter_unpack("<hh", raw[: n_frames * frame_bytes]):
         i_ch.append(vi)
         q_ch.append(vq)
     return i_ch, q_ch
@@ -142,17 +136,6 @@ def find_exact_alignment(tx_i: list[int], tx_q: list[int], rx_i: list[int], rx_q
 def run_test(args: argparse.Namespace) -> int:
     if serial is None:
         print("FAIL: pyserial is required (pip install pyserial)", file=sys.stderr)
-        return 2
-
-    if args.rate == 96000:
-        print(
-            "Note: Simultaneous full-duplex 96 kHz 24-bit stereo (582 B/ms IN + 582 B/ms OUT = 1164 B/ms)\n"
-            "exceeds USB 1.1 Full-Speed (12 Mbps) periodic isochronous bandwidth, so Linux rejects opening\n"
-            "arecord and aplay together at 96 kHz. Use --rate 48000 for Stage 1 full-duplex loopback,\n"
-            "and test 96 kHz TX in half-duplex via:\n"
-            "  python3 tests/test_stage3_rf_signals.py iq --rate 96000 --freq 7074000 --tone 1500 --gain 16",
-            file=sys.stderr,
-        )
         return 2
 
     port = find_serial_port(args.port)
@@ -195,7 +178,7 @@ def run_test(args: argparse.Namespace) -> int:
             "-D",
             alsa_dev,
             "-f",
-            "S24_3LE",
+            "S16_LE",
             "-c",
             "2",
             "-r",
@@ -222,13 +205,13 @@ def run_test(args: argparse.Namespace) -> int:
         print(dbg_after.strip())
 
     with wave.open(rx_wav, "rb") as wf:
-        if wf.getnchannels() != 2 or wf.getsampwidth() != 3 or wf.getframerate() != args.rate:
+        if wf.getnchannels() != 2 or wf.getsampwidth() != 2 or wf.getframerate() != args.rate:
             raise RuntimeError(
                 f"Unexpected WAV format: ch={wf.getnchannels()} width={wf.getsampwidth()} rate={wf.getframerate()}"
             )
         rx_raw = wf.readframes(wf.getnframes())
 
-    rx_i, rx_q = unpack_s24_3le(rx_raw)
+    rx_i, rx_q = unpack_s16_le(rx_raw)
     tx_off, rx_off = find_exact_alignment(tx_i, tx_q, rx_i, rx_q)
     if tx_off < 0:
         print("FAIL: Could not align bit-exact 256-sample I/Q window between UAC1 OUT and IN")
@@ -242,11 +225,11 @@ def run_test(args: argparse.Namespace) -> int:
             s = nz[min(10, len(nz) - 1)]
             print(
                 "Sample RX hex[s..s+4]:",
-                [(hex(rx_i[k] & 0xFFFFFF), hex(rx_q[k] & 0xFFFFFF)) for k in range(s, min(s + 4, len(rx_i)))],
+                [(hex(rx_i[k] & 0xFFFF), hex(rx_q[k] & 0xFFFF)) for k in range(s, min(s + 4, len(rx_i)))],
             )
             print(
                 "Sample TX hex[0..4]:  ",
-                [(hex(tx_i[k] & 0xFFFFFF), hex(tx_q[k] & 0xFFFFFF)) for k in range(min(4, len(tx_i)))],
+                [(hex(tx_i[k] & 0xFFFF), hex(tx_q[k] & 0xFFFF)) for k in range(min(4, len(tx_i)))],
             )
         return 1
 
@@ -267,7 +250,7 @@ def run_test(args: argparse.Namespace) -> int:
 
     print(
         f"PASS: Stage 1 I2S loopback bit-exact at {args.rate} Hz "
-        f"({check_len} consecutive 24-bit I/Q frames matched, tx_off={tx_off}, rx_off={rx_off})"
+        f"({check_len} consecutive 16-bit I/Q frames matched, tx_off={tx_off}, rx_off={rx_off})"
     )
     return 0
 

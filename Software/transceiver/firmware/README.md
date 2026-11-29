@@ -10,11 +10,11 @@ This directory contains the C, PIO assembly, TinyUSB descriptors, host flashing/
 | --- | --- |
 | `main.c` | Core firmware loop: USB UAC1 capture/playback + async feedback, ping-pong RX/TX DMA, PIO control, dynamic RX/TX iCE40 CRAM swap, break-before-make PTT sequencer, TX watchdog, RX AGC, and CDC CLI |
 | `usb_descriptors.c` | Composite USB device configuration descriptor (`CDC` + `UAC1 Capture` + `UAC1 Async Playback + FB` + `DFU`) |
-| `tusb_config.h` | TinyUSB endpoint/FIFO sizing (`CONFIG_TOTAL_LEN = 396`, `4656`-byte SW audio FIFOs, `1024`-byte CDC TX FIFO) |
+| `tusb_config.h` | TinyUSB endpoint/FIFO sizing (`CONFIG_TOTAL_LEN = 396`, `3104`-byte SW audio FIFOs, `1024`-byte CDC TX FIFO) |
 | `ddc_protocol.h` | Shared RP2040 ↔ FPGA 8-byte SPI framing (`0xD5` sync, opcodes `0x01..0x07`), 32-bit FCW math, TX mode & PGA step helpers |
 | `agc_control.h` | RX ADC overload (`OTR`) stepped PGA attenuator (`0x0 -> 0x1 -> 0x3 -> 0xF`) and `2000 ms` quiet recovery timer |
-| `i2s_rx.pio` | RP2040 PIO0 SM0 program receiving 24-bit I/Q (`WS=0` I, `WS=1` Q) from FPGA (`GPIO 14/15/16`) |
-| `i2s_tx.pio` | RP2040 PIO0 SM1 program transmitting 24-bit I/Q (`WS=0` I, `WS=1` Q) to FPGA (`GPIO 13/15/16`) |
+| `i2s_rx.pio` | RP2040 PIO0 SM0 program receiving 32-bit I2S slots (`WS=0` I, `WS=1` Q; 16-bit I/Q in `[31:16]`) from FPGA (`GPIO 14/15/16`) |
+| `i2s_tx.pio` | RP2040 PIO0 SM1 program transmitting 32-bit I2S slots (`WS=0` I, `WS=1` Q; 16-bit I/Q in `[31:16]`) to FPGA (`GPIO 13/15/16`) |
 | `CMakeLists.txt` / `build.sh` | CMake + `pico-sdk` + `pico-ice-sdk` + TinyUSB build scripts producing `build/ddc_sdr.uf2` |
 | `bitstreams/ddc_sdr_rx.bin` | Prebuilt DDC receiver FPGA bitstream embedded when `FPGA_BOOT_MODE=STORED` |
 | `bitstreams/ddc_sdr_tx.bin` | Synthesized DUC transmitter FPGA bitstream (`gateware/build/ddc_sdr_tx.bin`) |
@@ -36,23 +36,23 @@ The firmware enumerates as VID:PID **`1209:b1c0`** (`Manufacturer: "WWU CPTR 480
 | --- | --- | --- | --- |
 | `0`, `1` | USB CDC-ACM (`"SDR Control"`) | `0x83` (notif, 8 B), `0x04` (OUT, 64 B), `0x84` (IN, 64 B) | `115200` baud CLI; `1200` baud line-coding triggers `reset_usb_boot(0, 0)` |
 | `2` | Audio Control (`UAC 1.0`) | — | Dual topology: Capture (`Mic 0x01 -> FU 0x02 -> USB 0x03`) & Playback (`USB 0x11 -> FU 0x12 -> Spk 0x13`) |
-| `3` | AudioStreaming Capture | `0x81` (Isochronous Async IN) | Alt 0 idle; Alt 1 `48 kHz` S24_3LE stereo (`294 B`); Alt 2 `96 kHz` (`582 B`) |
-| `4` | AudioStreaming Playback | `0x01` (Isochronous Async OUT), `0x82` (Feedback IN, `bInterval=4`) | Alt 0 idle; Alt 1 `48 kHz` (`294 B`); Alt 2 `96 kHz` (`582 B`) |
+| `3` | AudioStreaming Capture | `0x81` (Isochronous Async IN) | Alt 0 idle; Alt 1 `48 kHz` `S16_LE` stereo (`196 B`); Alt 2 `96 kHz` (`388 B`) |
+| `4` | AudioStreaming Playback | `0x01` (Isochronous Async OUT), `0x82` (Feedback IN, `bInterval=4`) | Alt 0 idle; Alt 1 `48 kHz` (`196 B`); Alt 2 `96 kHz` (`388 B`) |
 | `5` | DFU (`"iCE40 DFU (CRAM)"`) | Control EP0 | `DFU_ATTR_CAN_DOWNLOAD`, `256 B` transfer size |
 
 **Asynchronous Clock Locking:** The FPGA crystal (`30.720 MHz`) is not phase-locked to the USB host SOF (`1 kHz`). Playback uses `AUDIO_FEEDBACK_METHOD_FIFO_COUNT` via `tud_audio_feedback_params_cb()` so TinyUSB reports the exact FIFO-derived sample rate on `EP 0x82` (`10.14` UAC1 format), preventing buffer drift over long transmissions.
 
-**USB 1.1 Full-Speed Bandwidth Constraint:**
-- At **48 kHz** (`294 B/ms` IN + `294 B/ms` OUT = `588 B/ms`), full-duplex audio runs comfortably within the 12 Mbps Full-Speed frame.
-- At **96 kHz**, a single direction (`582 B/ms`) works in half-duplex (`arecord` alone or `aplay` alone), but simultaneous 96 kHz capture + playback (`1164 B/ms` + USB framing/bit-stuffing $\approx 11.5\text{ Mbps}$) exceeds the 90% (`10.8 Mbps`) USB 1.1 periodic transfer budget (`tud_audio_set_itf_cb` permits matching rates, but the host xHCI scheduler rejects the second stream with `-ENOSPC`).
+**USB 1.1 Full-Speed Bandwidth (16-Bit Stereo I/Q):**
+- At **48 kHz** (`196 B/ms` IN + `196 B/ms` OUT = `392 B/ms`), full-duplex audio uses ~33% of the 12 Mbps Full-Speed frame.
+- At **96 kHz** (`388 B/ms` IN + `388 B/ms` OUT = `776 B/ms`), simultaneous full-duplex capture + playback uses ~6.21 Mbps payload (~7.2 Mbps with USB framing/bit-stuffing), comfortably below the 90% (`10.8 Mbps`) USB 1.1 periodic transfer budget.
 
 ---
 
 ### 2. PIO I2S Engine (`i2s_rx.pio`, `i2s_tx.pio`)
 
 The iCE40UP5K is always the I2S clock master (`BCK` on `GPIO 15`, `WS` on `GPIO 16`). Framing is **Left-Justified bit timing with Philips channel order**:
-- `WS = 0`: Left channel (**I**, 32 BCK cycles, 24-bit signed audio in MSB `[31:8]`)
-- `WS = 1`: Right channel (**Q**, 32 BCK cycles, 24-bit signed audio in MSB `[31:8]`)
+- `WS = 0`: Left channel (**I**, 32 BCK cycles, 16-bit signed audio in MSB `[31:16]`)
+- `WS = 1`: Right channel (**Q**, 32 BCK cycles, 16-bit signed audio in MSB `[31:16]`)
 - Both PIO state machines run on `pio0` (`SM0` = RX, `SM1` = TX) at `clkdiv = 1.0` (`125 MHz` RP2040 system clock, `set_sys_clock_khz(125000, true)` at `1.10 V` VREG).
 
 **Critical Startup Sync Anchor:** Both `.pio` programs execute `wait 1 pin 2` **before `.wrap_target`** (one-time startup sync) rather than inside the loop:
@@ -74,9 +74,9 @@ Because the FPGA's `i2s_clock_master.sv` transitions `WS` (`1 -> 0`) on the exac
 - **Buffer sizing (`DDC_MAX_WORDS_PER_BUFFER = 192`):** `words_per_buffer = 96` (48 stereo frames = 1 ms @ 48 kHz) or `192` (96 stereo frames = 1 ms @ 96 kHz).
 - **RX path (DMA channels `dma_channel_a` $\leftrightarrow$ `dma_channel_b`):**
   - PIO shifts 32-bit MSB-first words (`sm_config_set_in_shift(..., false, true, 32)`).
-  - `dma_handler()` sets `ready_buffers` flags; `audio_task()` packs bits `[31:8]` into 24-bit little-endian (`S24_3LE`) bytes (`word >> 8`, `word >> 16`, `word >> 24`), applying `rx_mute[0..2]`, and pushes them into TinyUSB's IN FIFO.
+  - `dma_handler()` sets `ready_buffers` flags; `audio_task()` packs bits `[31:16]` into 16-bit little-endian (`S16_LE`) bytes (`word >> 16`, `word >> 24`), applying `rx_mute[0..2]`, and pushes them into TinyUSB's IN FIFO.
 - **TX path (DMA channels `tx_dma_channel_a` $\leftrightarrow$ `tx_dma_channel_b`):**
-  - `tx_task()` reads `words_per_buffer * 3` bytes from TinyUSB's OUT FIFO whenever a ping-pong buffer is idle, unpacks 24-bit LE samples, applies `tx_mute[0..2]`, and left-aligns `sample << 8` into `tx_audio_buffer_a/b` for `i2s_tx.pio` (`sm_config_set_out_shift(..., false, true, 32)`).
+  - `tx_task()` reads `words_per_buffer * 2` bytes from TinyUSB's OUT FIFO whenever a ping-pong buffer is idle, unpacks 16-bit LE samples, applies `tx_mute[0..2]`, and left-aligns `sample << 16` into `tx_audio_buffer_a/b` for `i2s_tx.pio` (`sm_config_set_out_shift(..., false, true, 32)`).
   - If no new USB buffer is ready when DMA swaps channels, `dma_handler()` automatically chains to `tx_silence_buffer` (all zeros) and increments `tx_underflows` while `ptt_active == true`, preventing stale audio loops.
 
 ---
@@ -180,6 +180,6 @@ Commands are ASCII lines (`max 79 chars`, `DDC_LINE_BUFFER_SIZE = 80`), terminat
 ## Firmware Limitations & Notes
 
 1. **Line Buffer & Reply Limits:** Input commands are limited to `79` characters (`DDC_LINE_BUFFER_SIZE = 80`); `handle_line()` uses a `320`-byte reply buffer and TinyUSB uses a `1024`-byte CDC TX FIFO (`CFG_TUD_CDC_TX_BUFSIZE`) so `DEBUG` and `HELP` replies never truncate.
-2. **Simultaneous Capture & Playback Rate Lock:** `tud_audio_set_itf_cb()` enforces that if Capture and Playback are both open (`alt != 0`), they must use the same sample rate (`48000` or `96000`). Note that USB 1.1 Full-Speed physically limits simultaneous full-duplex streaming to `48 kHz`.
+2. **Simultaneous Capture & Playback Rate Lock:** `tud_audio_set_itf_cb()` enforces that if Capture and Playback are both open (`alt != 0`), they must use the same sample rate (`48000` or `96000`). With 16-bit (`S16_LE`) I/Q streams, full-duplex streaming works at both `48 kHz` and `96 kHz` over USB 1.1 Full-Speed.
 3. **CRAM Swap Latency:** `configure_stored_fpga()` writes ~104 KB to the iCE40 over SPI (`~994 ms` round-trip measured in `test_stage2_ptt_cdc.py`). During that swap, `i2s_running` and `tx_running` are stopped cleanly and restarted once configuration finishes.
 4. **Silent Frame Counter (`tx_uf`):** `tx_underflows` counts 1 ms DMA frames transferred from `tx_silence_buffer` whenever `ptt_active` is `1` and no host audio buffer is queued (including the brief ~300 ms window if `TX,1` is sent before `aplay` opens the USB playback interface).

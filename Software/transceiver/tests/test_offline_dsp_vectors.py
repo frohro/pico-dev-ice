@@ -133,6 +133,13 @@ class TestFirmwareGatewareConsistency(unittest.TestCase):
         self.assertEqual(config_total_len, expected_total)
         self.assertIn("TUD_AUDIO10_DESC_STD_AS_ISO_SYNC_EP(EPNUM_AUDIO_FB, 0x04)", desc)
         self.assertIn("CFG_TUD_AUDIO_ENABLE_FEEDBACK_EP 1", cfg)
+        self.assertIn("CFG_TUD_AUDIO_FUNC_1_EP_IN_SZ_MAX 388", cfg)
+        self.assertIn("CFG_TUD_AUDIO_FUNC_1_EP_OUT_SZ_MAX 388", cfg)
+        self.assertIn("CFG_TUD_AUDIO_FUNC_1_EP_IN_SW_BUF_SZ 3104", cfg)
+        self.assertIn("CFG_TUD_AUDIO_FUNC_1_EP_OUT_SW_BUF_SZ 3104", cfg)
+        self.assertEqual(desc.count("11, TUSB_DESC_CS_INTERFACE, 0x02, 0x01, 2, 2, 16, 1"), 4)
+        self.assertEqual(desc.count("196, 0x01,"), 2)
+        self.assertEqual(desc.count("388, 0x01,"), 2)
 
     def test_spi_protocol_opcode_parity(self) -> None:
         hdr_path = os.path.join(REPO_ROOT, "firmware", "ddc_protocol.h")

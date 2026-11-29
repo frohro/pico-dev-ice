@@ -85,19 +85,18 @@ def send_cdc(ser: "serial.Serial", cmd: str, timeout: float = 3.0) -> str:
 
 def write_iq_tone_wav(path: str, rate: int, f_bb: float, lsb: bool, duration_s: float) -> None:
     n_frames = int(rate * duration_s)
-    scale = int(0.8 * ((1 << 23) - 1))
+    scale = int(0.8 * ((1 << 15) - 1))
     sign = -1.0 if lsb else 1.0
     with wave.open(path, "wb") as wf:
         wf.setnchannels(2)
-        wf.setsampwidth(3)
+        wf.setsampwidth(2)
         wf.setframerate(rate)
         buf = bytearray()
         for n in range(n_frames):
             ang = 2.0 * math.pi * f_bb * n / rate
             i_val = int(scale * math.cos(ang))
             q_val = int(sign * scale * math.sin(ang))
-            buf.extend(struct.pack("<i", i_val)[:3])
-            buf.extend(struct.pack("<i", q_val)[:3])
+            buf.extend(struct.pack("<hh", i_val, q_val))
         wf.writeframes(bytes(buf))
 
 

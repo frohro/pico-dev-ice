@@ -20,9 +20,10 @@ python3 firmware/tools/flash_rp2040.py firmware/build/ddc_sdr.uf2
 ```
 
 ## Stage 1: USB Audio -> RP2040 PIO -> FPGA I2S Loopback
-Verifies bit-exact 24-bit Left-Justified-with-Philips-channel-order (`WS=0` I, `WS=1` Q) TX streaming and UAC1 Async Feedback rate tracking at 48 kHz (full-duplex `IN` + `OUT` at 96 kHz exceeds USB 1.1 Full-Speed 12 Mbps periodic bandwidth; 96 kHz works in half-duplex RX or TX):
+Verifies bit-exact 16-bit (`S16_LE`, MSB-aligned in 32-bit Left-Justified-with-Philips-channel-order I2S slots: `WS=0` I, `WS=1` Q) full-duplex TX+RX streaming and UAC1 Async Feedback rate tracking at both 48 kHz and 96 kHz:
 ```bash
 python3 tests/test_stage1_i2s_loopback.py --rate 48000 --dfu gateware/build/i2s_tx_loopback.bin
+python3 tests/test_stage1_i2s_loopback.py --rate 96000 --dfu gateware/build/i2s_tx_loopback.bin
 ```
 
 ## Stage 2: Half-Duplex PTT, T/R Pin, & Dual-Bitstream CRAM Swap
@@ -41,7 +42,8 @@ python3 tests/test_stage3_rf_signals.py iq   --freq 7074000 --tone 1500 --sideba
 ```
 
 ## Full-Duplex / PureSignal Test (`ddc_sdr_fdx.bin`)
-Verifies `FPGA,LOAD,FDX`, fast no-swap PTT (`TX,1`/`TX,0` keeping `img=FDX`), safety guards, and simultaneous 48 kHz TX playback + RX capture with shared NCO (`TXFREQ,0`) to measure T/R RF leakage and sideband suppression:
+Verifies `FPGA,LOAD,FDX`, fast no-swap PTT (`TX,1`/`TX,0` keeping `img=FDX`), safety guards, and simultaneous 48 kHz or 96 kHz TX playback + RX capture with shared NCO (`TXFREQ,0`) to measure T/R RF leakage and sideband suppression:
 ```bash
-python3 tests/test_full_duplex.py --freq 7074000 --tone 1500 --gain 32 --pga 0
+python3 tests/test_full_duplex.py --rate 48000 --freq 7074000 --tone 1500 --gain 32 --pga 0
+python3 tests/test_full_duplex.py --rate 96000 --freq 7074000 --tone 1500 --gain 32 --pga 0
 ```

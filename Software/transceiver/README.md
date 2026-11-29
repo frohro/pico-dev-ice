@@ -8,8 +8,8 @@ A complete hardware/gateware/firmware/host software implementation turning the *
 
 The transceiver implements a classic software-defined quadrature architecture clocked from a single **30.720 MHz** FPGA master oscillator:
 
-- **Receive (DDC):** RF $\rightarrow$ MS9280 8-bit 30.72 MSPS ADC $\rightarrow$ iCE40UP5K DDC (`ddc_sdr_fdx.bin` or `ddc_sdr_rx.bin`) $\rightarrow$ 24-bit I/Q over I2S $\rightarrow$ RP2040 PIO/DMA $\rightarrow$ USB Audio Class 1 (UAC1) Capture $\rightarrow$ Quisk / SDR host.
-- **Transmit (DUC):** Quisk / host baseband I/Q $\rightarrow$ USB UAC1 Playback (with asynchronous rate feedback) $\rightarrow$ RP2040 PIO/DMA $\rightarrow$ 24-bit I/Q over I2S $\rightarrow$ iCE40UP5K DUC (`ddc_sdr_fdx.bin` or `ddc_sdr_tx.bin`) $\rightarrow$ MS9708 8-bit 30.72 MSPS DAC $\rightarrow$ RF upconversion:
+- **Receive (DDC):** RF $\rightarrow$ MS9280 8-bit 30.72 MSPS ADC $\rightarrow$ iCE40UP5K DDC (`ddc_sdr_fdx.bin` or `ddc_sdr_rx.bin`) $\rightarrow$ I2S (`[31:16]` 16-bit I/Q) $\rightarrow$ RP2040 PIO/DMA $\rightarrow$ 16-bit USB Audio Class 1 (UAC1) Capture $\rightarrow$ Quisk / SDR host.
+- **Transmit (DUC):** Quisk / host baseband I/Q $\rightarrow$ 16-bit USB UAC1 Playback (with asynchronous rate feedback) $\rightarrow$ RP2040 PIO/DMA $\rightarrow$ I2S (`[31:16]` 16-bit I/Q) $\rightarrow$ iCE40UP5K DUC (`ddc_sdr_fdx.bin` or `ddc_sdr_tx.bin`) $\rightarrow$ MS9708 8-bit 30.72 MSPS DAC $\rightarrow$ RF upconversion:
   $$v(t) = \operatorname{Re}\!\left[(I(t) + j Q(t))\,e^{j 2\pi f_c t}\right] = I(t)\cos(2\pi f_c t) - Q(t)\sin(2\pi f_c t)$$
 
 Three stored FPGA bitstreams are embedded inside the unified RP2040 flash image (`ddc_sdr.uf2`):
@@ -69,8 +69,8 @@ transceiver/
 | Master Clock (`30.720 MHz`) | — | Pin 37 (`GBIN`) | Shared crystal/oscillator clock domain for ADC, DAC, DSP, I2S |
 | I2S Bit Clock (`i2s_bck`) | `GPIO 15` | Pin 12 | FPGA Master $\rightarrow$ RP2040 PIO (`3.072 MHz` @ 48k, `6.144 MHz` @ 96k) |
 | I2S Word Select (`i2s_ws`) | `GPIO 16` | Pin 9 | FPGA Master $\rightarrow$ RP2040 PIO (`WS=0` I, `WS=1` Q; Left-Justified timing) |
-| I2S RX Data (`i2s_rx_data`) | `GPIO 14` | Pin 11 | FPGA $\rightarrow$ RP2040 (`i2s_rx.pio`), 24-bit I/Q in bits `[31:8]` |
-| I2S TX Data (`i2s_tx_data`) | `GPIO 13` | Pin 10 | RP2040 (`i2s_tx.pio`) $\rightarrow$ FPGA, 24-bit I/Q in bits `[31:8]` |
+| I2S RX Data (`i2s_rx_data`) | `GPIO 14` | Pin 11 | FPGA $\rightarrow$ RP2040 (`i2s_rx.pio`), 32-bit I2S slots carrying 16-bit I/Q in `[31:16]` |
+| I2S TX Data (`i2s_tx_data`) | `GPIO 13` | Pin 10 | RP2040 (`i2s_tx.pio`) $\rightarrow$ FPGA, 32-bit I2S slots carrying 16-bit I/Q in `[31:16]` |
 | SPI0 Control / CRAM Bus | `pico_dev_ice` SPI0 | Pins 14, 15, 16, 17 | Shared between boot CRAM loading (`ice_cram`) & `10 MHz` runtime SPI |
 | FPGA Config (`CRESET_B` / `CDONE`) | `GPIO 22` / `GPIO 21` | Dedicated | Hardware reset & configuration status |
 | ADC Overload IRQ (`fpga_int`) | `GPIO 0` | Pin 13 | Rising-edge OTR trigger for RX AGC (tied `0` in TX mode) |
@@ -86,7 +86,7 @@ transceiver/
 
 ### Receive State (`TX,0`)
 1. `ddc_sdr_rx.bin` runs inside the iCE40UP5K (`img=RX`), `GPIO 28 = 1` (RX antenna path), and `GPIO 26 = 0` (RF input).
-2. The FPGA drives `i2s_bck`/`i2s_ws` and streams 24-bit demodulated baseband I/Q samples to `i2s_rx.pio`.
+2. The FPGA drives `i2s_bck`/`i2s_ws` and streams demodulated baseband I/Q samples to `i2s_rx.pio`, where the top 16 bits (`S16_LE`) are packed for USB Audio.
 3. RP2040 DMA alternates `audio_buffer_a` / `audio_buffer_b` and feeds the TinyUSB UAC1 Capture IN FIFO (`0x81`).
 4. `handle_fpga_interrupt()` and `agc_task()` monitor `GPIO 0` (`fpga_int`) and adjust the 4-bit PGA (`GPIO 8..11`).
 
@@ -169,7 +169,7 @@ All commands respond with a payload line (optional) followed by `OK\r\n`, or `ER
 | `CWKEY,<0\|1>` | Keys/unkeys shaped CW carrier (2.55 ms ramp) while in `TXMODE,CW` |
 | `TXGAIN,<0..255>` / `TXGAIN` | Sets 8-bit TX output scale (`255` = max) |
 | `TXTIMEOUT,<ms>` | Sets TX watchdog auto-release timeout (`180000` ms default, `0` disables) |
-| `RATE,<48000\|96000>` | Sets I2S/FPGA sample rate (see USB bandwidth limit below for 96 kHz) |
+| `RATE,<48000\|96000>` | Sets I2S/FPGA sample rate (both 48 kHz and 96 kHz support full-duplex 16-bit I/Q) |
 | `REF,<0\|1>` / `REF` | Controls `GPIO 26` VNA mux (`REF,1` forces TX rejection) |
 | `PGA,<0..15>` / `PGA` | Manual 4-bit RX attenuator code (`0` = max gain) |
 | `FPGA,STATUS` / `FPGA,LOAD,<RX\|TX\|FDX>` | Queries active CRAM image (`RX`/`TX`/`FDX`/`DFU`) or forces stored bitstream load |
@@ -188,8 +188,9 @@ Run in order from offline checks to live RF emission (see `tests/README.md` for 
 python3 tests/test_offline_dsp_vectors.py
 ./gateware/build_gateware.sh sim
 
-# Stage 1: Bit-exact USB Audio OUT -> RP2040 PIO -> FPGA I2S loopback -> USB Audio IN (48 kHz)
+# Stage 1: Bit-exact USB Audio OUT -> RP2040 PIO -> FPGA I2S loopback -> USB Audio IN (48 & 96 kHz)
 python3 tests/test_stage1_i2s_loopback.py --rate 48000 --dfu gateware/build/i2s_tx_loopback.bin
+python3 tests/test_stage1_i2s_loopback.py --rate 96000 --dfu gateware/build/i2s_tx_loopback.bin
 
 # Stage 2: Restore stored RX image, test REF interlock, RX/TX CRAM swap, CDC TX params, watchdog
 python3 tests/test_stage2_ptt_cdc.py
@@ -201,8 +202,9 @@ python3 tests/test_stage3_rf_signals.py iq   --freq 7074000 --tone 1500 --sideba
 python3 tests/test_stage3_rf_signals.py iq   --freq 7074000 --tone 1500 --sideband lsb --gain 16
 python3 tests/test_stage3_rf_signals.py iq   --freq 7074000 --tone 1500 --sideband usb --gain 16 --rate 96000
 
-# Full-Duplex / PureSignal RF-to-RX leakage & phase coherence check (48 kHz)
-python3 tests/test_full_duplex.py --freq 7074000 --tone 1500 --gain 32 --pga 0
+# Full-Duplex / PureSignal RF-to-RX leakage & phase coherence check (48 kHz or 96 kHz)
+python3 tests/test_full_duplex.py --rate 48000 --freq 7074000 --tone 1500 --gain 32 --pga 0
+python3 tests/test_full_duplex.py --rate 96000 --freq 7074000 --tone 1500 --gain 32 --pga 0
 ```
 
 ---
@@ -212,10 +214,10 @@ python3 tests/test_full_duplex.py --freq 7074000 --tone 1500 --gain 32 --pga 0
 1. **Full-Duplex (`FDX`) vs. Half-Duplex (`RX`/`TX`) Switching:**
    - In **`FDX` mode** (`ddc_sdr_fdx.bin`, default), both RX and TX DSP live in CRAM simultaneously, so PTT switching (`TX,1`/`TX,0`) takes **~2–4 ms** (relay/T-R settling + SPI gate) with uninterrupted USB audio. Because the board shares a single `GPIO 28` T/R switch, the RX ADC samples TX RF leakage across the T/R switch during `TX,1`, enabling **PureSignal** feedback experiments; adjust `PGA,<code>` if TX leakage saturates or is too weak.
    - In **half-duplex `RX`/`TX` mode** (`FPGA,LOAD,RX`), keying/unkeying reloads `~104 KB` into iCE40 CRAM (~994 ms per swap).
-2. **USB 1.1 Full-Speed Bandwidth Ceiling (48 kHz Full-Duplex vs. 96 kHz Half-Duplex):**
-   The RP2040 USB controller is **USB 1.1 Full-Speed (12 Mbps)**, not USB 2.0 High-Speed.
-   - At **48 kHz** 24-bit stereo, capture + playback require `294 + 294 = 588 B/ms` (~50% of the bus) and run **full-duplex** reliably (required for simultaneous PureSignal TX+RX streaming).
-   - At **96 kHz** 24-bit stereo, a single direction requires `582 B/ms` (~48% of the bus), so **half-duplex 96 kHz RX alone (`arecord`) or TX alone (`aplay` / Stage 3 `--rate 96000`) works**, whereas opening **both** 96 kHz capture and playback simultaneously demands `1,164 B/ms` (~11.5 Mbps with USB framing and bit-stuffing), exceeding the USB 1.1 90% (10.8 Mbps) periodic limit and causing Linux ALSA to fail with `-ENOSPC` (`Unable to install hw params`).
+2. **USB 1.1 Full-Speed Bandwidth (16-Bit I/Q at 48 kHz & 96 kHz Full-Duplex):**
+   The RP2040 USB controller is **USB 1.1 Full-Speed (12 Mbps)**, not USB 2.0 High-Speed. Using **16-bit (`S16_LE`) stereo I/Q** (`4 B/frame` instead of 24-bit `6 B/frame`) keeps both sample rates comfortably within the USB 1.1 periodic budget:
+   - At **48 kHz**, capture + playback require `196 + 196 = 392 B/ms` (~3.14 Mbps payload).
+   - At **96 kHz**, capture + playback require `388 + 388 = 776 B/ms` (~6.21 Mbps payload, well below the ~10.8 Mbps USB 1.1 90% periodic limit), enabling **full-duplex 96 kHz** RX+TX streaming and PureSignal operation.
 3. **RF Frequency & Dynamic Range Bounds:**
    - Sample clock is **30.720 MHz** (first Nyquist zone `0–15.36 MHz`; firmware permits `1 Hz–30.000 MHz` for second-Nyquist operation up to 10 m with external analog bandpass filtering).
    - TX uses the **8-bit** MS9708 DAC (`30.72 MSPS`) and an **8-bit, 256-entry** NCO cosine/sine LUT (`nco.sv`), setting an inherent quantization and phase-truncation spur floor (~48–50 dB theoretical 8-bit dynamic range, >66 dB opposite-sideband suppression in the digital FDX/DUC paths prior to converter quantization).

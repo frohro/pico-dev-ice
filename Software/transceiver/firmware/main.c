@@ -85,6 +85,10 @@ static int dma_channel_a = -1;
 static int dma_channel_b = -1;
 static int tx_dma_channel_a = -1;
 static int tx_dma_channel_b = -1;
+static dma_channel_config rx_dma_cfg_a;
+static dma_channel_config rx_dma_cfg_b;
+static dma_channel_config tx_dma_cfg_a;
+static dma_channel_config tx_dma_cfg_b;
 
 static volatile uint32_t words_per_buffer = 96u;
 static volatile uint32_t ready_buffers;
@@ -329,43 +333,82 @@ static void i2s_configure(void)
     pio_sm_init(pio0, 0, g_pio_offset, &config);
 }
 
+static void dma_stop_pair(int ch_a, int ch_b)
+{
+    uint32_t mask;
+
+    if (ch_a < 0 || ch_b < 0) {
+        return;
+    }
+    mask = (1u << (uint)ch_a) | (1u << (uint)ch_b);
+
+    /* Break ping-pong chaining and disable triggers before aborting (RP2040-E13 safe). */
+    dma_set_irq0_channel_mask_enabled(mask, false);
+    hw_write_masked(&dma_hw->ch[ch_a].al1_ctrl,
+                    ((uint32_t)ch_a << DMA_CH0_CTRL_TRIG_CHAIN_TO_LSB),
+                    DMA_CH0_CTRL_TRIG_CHAIN_TO_BITS | DMA_CH0_CTRL_TRIG_EN_BITS);
+    hw_write_masked(&dma_hw->ch[ch_b].al1_ctrl,
+                    ((uint32_t)ch_b << DMA_CH0_CTRL_TRIG_CHAIN_TO_LSB),
+                    DMA_CH0_CTRL_TRIG_CHAIN_TO_BITS | DMA_CH0_CTRL_TRIG_EN_BITS);
+
+    dma_hw->abort = mask;
+    while ((dma_hw->ch[ch_a].ctrl_trig | dma_hw->ch[ch_b].ctrl_trig) &
+           DMA_CH0_CTRL_TRIG_BUSY_BITS) {
+        tight_loop_contents();
+    }
+    hw_set_bits(&dma_hw->ch[ch_a].al1_ctrl,
+                DMA_CH0_CTRL_TRIG_WRITE_ERROR_BITS | DMA_CH0_CTRL_TRIG_READ_ERROR_BITS);
+    hw_set_bits(&dma_hw->ch[ch_b].al1_ctrl,
+                DMA_CH0_CTRL_TRIG_WRITE_ERROR_BITS | DMA_CH0_CTRL_TRIG_READ_ERROR_BITS);
+    dma_hw->intr = mask;
+}
+
 static void i2s_stop(void)
 {
+    uint32_t saved_interrupts;
+
     if (dma_channel_a < 0 || dma_channel_b < 0) {
         return;
     }
 
-    dma_channel_abort(dma_channel_a);
-    dma_channel_abort(dma_channel_b);
-    dma_hw->ints0 = (1u << dma_channel_a) | (1u << dma_channel_b);
+    saved_interrupts = save_and_disable_interrupts();
     pio_sm_set_enabled(pio0, 0, false);
+    dma_stop_pair(dma_channel_a, dma_channel_b);
     pio_sm_clear_fifos(pio0, 0);
     ready_buffers = 0;
     i2s_running = false;
     if (!tx_running) {
         irq_set_enabled(DMA_IRQ_0, false);
     }
+    restore_interrupts(saved_interrupts);
 }
 
 static void i2s_start(void)
 {
+    uint32_t saved_interrupts;
+    uint32_t mask;
+
     if (i2s_running || !fpga_ready || capture_alt == 0) {
         return;
     }
 
+    saved_interrupts = save_and_disable_interrupts();
     i2s_configure();
-    dma_channel_set_write_addr(dma_channel_a, audio_buffer_a, false);
-    dma_channel_set_trans_count(dma_channel_a, words_per_buffer, false);
-    dma_channel_set_write_addr(dma_channel_b, audio_buffer_b, false);
-    dma_channel_set_trans_count(dma_channel_b, words_per_buffer, false);
-    dma_hw->ints0 = (1u << dma_channel_a) | (1u << dma_channel_b);
+    mask = (1u << (uint)dma_channel_a) | (1u << (uint)dma_channel_b);
+    dma_channel_configure(dma_channel_a, &rx_dma_cfg_a, audio_buffer_a,
+                          &pio0->rxf[0], words_per_buffer, false);
+    dma_channel_configure(dma_channel_b, &rx_dma_cfg_b, audio_buffer_b,
+                          &pio0->rxf[0], words_per_buffer, false);
+    dma_hw->intr = mask;
+    dma_set_irq0_channel_mask_enabled(mask, true);
     pio_sm_restart(pio0, 0);
     pio_sm_exec(pio0, 0, pio_encode_jmp(g_pio_offset));
     pio_sm_set_enabled(pio0, 0, true);
     ready_buffers = 0;
+    i2s_running = true;
     irq_set_enabled(DMA_IRQ_0, true);
     dma_channel_start(dma_channel_a);
-    i2s_running = true;
+    restore_interrupts(saved_interrupts);
 }
 
 static void tx_configure(void)
@@ -386,12 +429,8 @@ static void tx_stop(void)
 {
     uint32_t saved_interrupts = save_and_disable_interrupts();
 
-    if (tx_dma_channel_a >= 0 && tx_dma_channel_b >= 0) {
-        dma_channel_abort(tx_dma_channel_a);
-        dma_channel_abort(tx_dma_channel_b);
-        dma_hw->ints0 = (1u << tx_dma_channel_a) | (1u << tx_dma_channel_b);
-    }
     pio_sm_set_enabled(pio0, 1, false);
+    dma_stop_pair(tx_dma_channel_a, tx_dma_channel_b);
     pio_sm_clear_fifos(pio0, 1);
     tx_buf_a_full = false;
     tx_buf_b_full = false;
@@ -406,27 +445,25 @@ static void tx_stop(void)
 
 static void tx_fill_buffer_from_usb(uint32_t *dst, uint32_t words)
 {
-    uint8_t packet[582];
-    uint16_t needed_bytes = (uint16_t)(words * 3u);
+    uint8_t packet[CFG_TUD_AUDIO_FUNC_1_EP_OUT_SZ_MAX];
+    uint16_t needed_bytes = (uint16_t)(words * 2u);
     uint16_t received = tud_audio_read(packet, needed_bytes);
     uint32_t out_idx = 0;
 
-    received -= (uint16_t)(received % 6u);
-    for (uint16_t offset = 0; offset < received && (out_idx + 1u) < words; offset += 6u) {
+    received -= (uint16_t)(received % 4u);
+    for (uint16_t offset = 0; offset < received && (out_idx + 1u) < words; offset += 4u) {
         uint32_t left = (uint32_t)packet[offset]
-                      | ((uint32_t)packet[offset + 1u] << 8)
-                      | ((uint32_t)packet[offset + 2u] << 16);
-        uint32_t right = (uint32_t)packet[offset + 3u]
-                       | ((uint32_t)packet[offset + 4u] << 8)
-                       | ((uint32_t)packet[offset + 5u] << 16);
+                      | ((uint32_t)packet[offset + 1u] << 8);
+        uint32_t right = (uint32_t)packet[offset + 2u]
+                       | ((uint32_t)packet[offset + 3u] << 8);
         if (tx_mute[0] || tx_mute[1]) {
             left = 0u;
         }
         if (tx_mute[0] || tx_mute[2]) {
             right = 0u;
         }
-        dst[out_idx++] = left << 8;
-        dst[out_idx++] = right << 8;
+        dst[out_idx++] = left << 16;
+        dst[out_idx++] = right << 16;
     }
     while (out_idx < words) {
         dst[out_idx++] = 0u;
@@ -435,48 +472,58 @@ static void tx_fill_buffer_from_usb(uint32_t *dst, uint32_t words)
 
 static void tx_start(void)
 {
-    uint32_t bytes_needed = words_per_buffer * 3u;
+    uint32_t bytes_needed = words_per_buffer * 2u;
+    const void *read_a;
+    const void *read_b;
+    uint32_t saved_interrupts;
+    uint32_t mask;
 
     if (tx_running || !fpga_ready || (playback_alt == 0 && !ptt_active)) {
         return;
     }
 
-    tx_configure();
     tx_buf_a_full = false;
     tx_buf_b_full = false;
 
     if (playback_alt != 0 && tud_audio_mounted() && tud_audio_available() >= bytes_needed) {
         tx_fill_buffer_from_usb(tx_audio_buffer_a, words_per_buffer);
         tx_a_playing_audio = true;
-        dma_channel_set_read_addr(tx_dma_channel_a, tx_audio_buffer_a, false);
+        read_a = tx_audio_buffer_a;
     } else {
         tx_a_playing_audio = false;
-        dma_channel_set_read_addr(tx_dma_channel_a, tx_silence_buffer, false);
+        read_a = tx_silence_buffer;
     }
-    dma_channel_set_trans_count(tx_dma_channel_a, words_per_buffer, false);
 
     if (playback_alt != 0 && tud_audio_mounted() && tud_audio_available() >= bytes_needed) {
         tx_fill_buffer_from_usb(tx_audio_buffer_b, words_per_buffer);
         tx_b_playing_audio = true;
-        dma_channel_set_read_addr(tx_dma_channel_b, tx_audio_buffer_b, false);
+        read_b = tx_audio_buffer_b;
     } else {
         tx_b_playing_audio = false;
-        dma_channel_set_read_addr(tx_dma_channel_b, tx_silence_buffer, false);
+        read_b = tx_silence_buffer;
     }
-    dma_channel_set_trans_count(tx_dma_channel_b, words_per_buffer, false);
 
-    dma_hw->ints0 = (1u << tx_dma_channel_a) | (1u << tx_dma_channel_b);
+    saved_interrupts = save_and_disable_interrupts();
+    tx_configure();
+    mask = (1u << (uint)tx_dma_channel_a) | (1u << (uint)tx_dma_channel_b);
+    dma_channel_configure(tx_dma_channel_a, &tx_dma_cfg_a, &pio0->txf[1],
+                          read_a, words_per_buffer, false);
+    dma_channel_configure(tx_dma_channel_b, &tx_dma_cfg_b, &pio0->txf[1],
+                          read_b, words_per_buffer, false);
+    dma_hw->intr = mask;
+    dma_set_irq0_channel_mask_enabled(mask, true);
     pio_sm_restart(pio0, 1);
     pio_sm_exec(pio0, 1, pio_encode_jmp(g_tx_pio_offset));
     pio_sm_set_enabled(pio0, 1, true);
     tx_running = true;
     irq_set_enabled(DMA_IRQ_0, true);
     dma_channel_start(tx_dma_channel_a);
+    restore_interrupts(saved_interrupts);
 }
 
 static void tx_task(void)
 {
-    uint32_t bytes_needed = words_per_buffer * 3u;
+    uint32_t bytes_needed = words_per_buffer * 2u;
 
     if (!tx_running || playback_alt == 0 || !tud_audio_mounted()) {
         return;
@@ -905,7 +952,7 @@ static void audio_task(void)
     uint32_t words;
     uint32_t saved_interrupts;
     tu_fifo_t *fifo;
-    static uint8_t packed[DDC_MAX_WORDS_PER_BUFFER * 3u];
+    static uint8_t packed[DDC_MAX_WORDS_PER_BUFFER * 2u];
 
     if (!i2s_running || !tud_audio_mounted()) {
         return;
@@ -918,7 +965,7 @@ static void audio_task(void)
 
     words = words_per_buffer;
     fifo = tud_audio_get_ep_in_ff();
-    if (fifo == NULL || tu_fifo_remaining(fifo) < words * 3u) {
+    if (fifo == NULL || tu_fifo_remaining(fifo) < words * 2u) {
         return;
     }
 
@@ -930,11 +977,10 @@ static void audio_task(void)
             ((index & 1u) != 0u && rx_mute[2])) {
             word = 0u;
         }
-        packed[3u * index] = (uint8_t)(word >> 8);
-        packed[3u * index + 1u] = (uint8_t)(word >> 16);
-        packed[3u * index + 2u] = (uint8_t)(word >> 24);
+        packed[2u * index] = (uint8_t)(word >> 16);
+        packed[2u * index + 1u] = (uint8_t)(word >> 24);
     }
-    tud_audio_write(packed, (uint16_t)(words * 3u));
+    tud_audio_write(packed, (uint16_t)(words * 2u));
 
     saved_interrupts = save_and_disable_interrupts();
     ready_buffers &= ~(mask & 1u ? 1u : 2u);
@@ -1503,22 +1549,22 @@ int main(void)
     dma_channel_a = dma_claim_unused_channel(true);
     dma_channel_b = dma_claim_unused_channel(true);
 
-    dma_channel_config config_a = dma_channel_get_default_config(dma_channel_a);
-    channel_config_set_transfer_data_size(&config_a, DMA_SIZE_32);
-    channel_config_set_read_increment(&config_a, false);
-    channel_config_set_write_increment(&config_a, true);
-    channel_config_set_dreq(&config_a, pio_get_dreq(pio0, 0, false));
-    channel_config_set_chain_to(&config_a, dma_channel_b);
-    dma_channel_configure(dma_channel_a, &config_a, audio_buffer_a,
+    rx_dma_cfg_a = dma_channel_get_default_config(dma_channel_a);
+    channel_config_set_transfer_data_size(&rx_dma_cfg_a, DMA_SIZE_32);
+    channel_config_set_read_increment(&rx_dma_cfg_a, false);
+    channel_config_set_write_increment(&rx_dma_cfg_a, true);
+    channel_config_set_dreq(&rx_dma_cfg_a, pio_get_dreq(pio0, 0, false));
+    channel_config_set_chain_to(&rx_dma_cfg_a, dma_channel_b);
+    dma_channel_configure(dma_channel_a, &rx_dma_cfg_a, audio_buffer_a,
                           &pio0->rxf[0], words_per_buffer, false);
 
-    dma_channel_config config_b = dma_channel_get_default_config(dma_channel_b);
-    channel_config_set_transfer_data_size(&config_b, DMA_SIZE_32);
-    channel_config_set_read_increment(&config_b, false);
-    channel_config_set_write_increment(&config_b, true);
-    channel_config_set_dreq(&config_b, pio_get_dreq(pio0, 0, false));
-    channel_config_set_chain_to(&config_b, dma_channel_a);
-    dma_channel_configure(dma_channel_b, &config_b, audio_buffer_b,
+    rx_dma_cfg_b = dma_channel_get_default_config(dma_channel_b);
+    channel_config_set_transfer_data_size(&rx_dma_cfg_b, DMA_SIZE_32);
+    channel_config_set_read_increment(&rx_dma_cfg_b, false);
+    channel_config_set_write_increment(&rx_dma_cfg_b, true);
+    channel_config_set_dreq(&rx_dma_cfg_b, pio_get_dreq(pio0, 0, false));
+    channel_config_set_chain_to(&rx_dma_cfg_b, dma_channel_a);
+    dma_channel_configure(dma_channel_b, &rx_dma_cfg_b, audio_buffer_b,
                           &pio0->rxf[0], words_per_buffer, false);
 
     dma_channel_set_irq0_enabled(dma_channel_a, true);
@@ -1527,22 +1573,22 @@ int main(void)
     tx_dma_channel_a = dma_claim_unused_channel(true);
     tx_dma_channel_b = dma_claim_unused_channel(true);
 
-    dma_channel_config tx_cfg_a = dma_channel_get_default_config(tx_dma_channel_a);
-    channel_config_set_transfer_data_size(&tx_cfg_a, DMA_SIZE_32);
-    channel_config_set_read_increment(&tx_cfg_a, true);
-    channel_config_set_write_increment(&tx_cfg_a, false);
-    channel_config_set_dreq(&tx_cfg_a, pio_get_dreq(pio0, 1, true));
-    channel_config_set_chain_to(&tx_cfg_a, tx_dma_channel_b);
-    dma_channel_configure(tx_dma_channel_a, &tx_cfg_a, &pio0->txf[1],
+    tx_dma_cfg_a = dma_channel_get_default_config(tx_dma_channel_a);
+    channel_config_set_transfer_data_size(&tx_dma_cfg_a, DMA_SIZE_32);
+    channel_config_set_read_increment(&tx_dma_cfg_a, true);
+    channel_config_set_write_increment(&tx_dma_cfg_a, false);
+    channel_config_set_dreq(&tx_dma_cfg_a, pio_get_dreq(pio0, 1, true));
+    channel_config_set_chain_to(&tx_dma_cfg_a, tx_dma_channel_b);
+    dma_channel_configure(tx_dma_channel_a, &tx_dma_cfg_a, &pio0->txf[1],
                           tx_silence_buffer, words_per_buffer, false);
 
-    dma_channel_config tx_cfg_b = dma_channel_get_default_config(tx_dma_channel_b);
-    channel_config_set_transfer_data_size(&tx_cfg_b, DMA_SIZE_32);
-    channel_config_set_read_increment(&tx_cfg_b, true);
-    channel_config_set_write_increment(&tx_cfg_b, false);
-    channel_config_set_dreq(&tx_cfg_b, pio_get_dreq(pio0, 1, true));
-    channel_config_set_chain_to(&tx_cfg_b, tx_dma_channel_a);
-    dma_channel_configure(tx_dma_channel_b, &tx_cfg_b, &pio0->txf[1],
+    tx_dma_cfg_b = dma_channel_get_default_config(tx_dma_channel_b);
+    channel_config_set_transfer_data_size(&tx_dma_cfg_b, DMA_SIZE_32);
+    channel_config_set_read_increment(&tx_dma_cfg_b, true);
+    channel_config_set_write_increment(&tx_dma_cfg_b, false);
+    channel_config_set_dreq(&tx_dma_cfg_b, pio_get_dreq(pio0, 1, true));
+    channel_config_set_chain_to(&tx_dma_cfg_b, tx_dma_channel_a);
+    dma_channel_configure(tx_dma_channel_b, &tx_dma_cfg_b, &pio0->txf[1],
                           tx_silence_buffer, words_per_buffer, false);
 
     dma_channel_set_irq0_enabled(tx_dma_channel_a, true);

@@ -5,13 +5,13 @@ Verifies on live Dev-iCE hardware:
 1. FPGA,LOAD,FDX (or FDX boot default) reports img=FDX, ready=1, tx=0, g28=1.
 2. Instantaneous PTT (TX,1 / TX,0) preserves img=FDX with no CRAM reload (< 30 ms).
 3. VNA REF,1 interlock & TXTIMEOUT watchdog operate cleanly in FDX mode.
-4. Simultaneous 48 kHz USB UAC1 playback (TX I/Q) + capture (RX I/Q) during TX,1
+4. Simultaneous 48 kHz or 96 kHz USB UAC1 playback (TX I/Q) + capture (RX I/Q) during TX,1
    with shared RX/TX NCO (TXFREQ,0) measures T/R RF leakage + sideband suppression
    for PureSignal feedback readiness.
 
 Usage:
     python3 tests/test_full_duplex.py
-    python3 tests/test_full_duplex.py --freq 7074000 --tone 1500 --gain 32 --pga 0
+    python3 tests/test_full_duplex.py --rate 96000 --freq 7074000 --tone 1500 --gain 32 --pga 0
 """
 
 from __future__ import annotations
@@ -89,19 +89,18 @@ def assert_contains(reply: str, needle: str, label: str) -> None:
 
 def write_iq_wav(path: str, rate: int, f_bb: float, duration_s: float, lsb: bool = False) -> None:
     n_frames = int(rate * duration_s)
-    scale = int(0.80 * ((1 << 23) - 1))
+    scale = int(0.80 * ((1 << 15) - 1))
     sign = -1.0 if lsb else 1.0
     with wave.open(path, "wb") as wf:
         wf.setnchannels(2)
-        wf.setsampwidth(3)
+        wf.setsampwidth(2)
         wf.setframerate(rate)
         buf = bytearray()
         for n in range(n_frames):
             ang = 2.0 * math.pi * f_bb * n / rate
             i_val = int(scale * math.cos(ang))
             q_val = int(sign * scale * math.sin(ang))
-            buf.extend(struct.pack("<i", i_val)[:3])
-            buf.extend(struct.pack("<i", q_val)[:3])
+            buf.extend(struct.pack("<hh", i_val, q_val))
         wf.writeframes(bytes(buf))
 
 
@@ -112,18 +111,15 @@ def analyze_rx_wav(path: str, f_bb: float) -> tuple[float, float, float, float, 
         nch = wf.getnchannels()
         sw = wf.getsampwidth()
         raw = wf.readframes(wf.getnframes())
-    if nch != 2 or sw != 3:
-        raise RuntimeError(f"Expected 2ch 24-bit WAV, got {nch}ch {sw*8}-bit")
+    if nch != 2 or sw != 2:
+        raise RuntimeError(f"Expected 2ch 16-bit WAV, got {nch}ch {sw*8}-bit")
 
-    n_frames = len(raw) // 6
+    n_frames = len(raw) // 4
     samples_i: list[float] = []
     samples_q: list[float] = []
-    for k in range(n_frames):
-        off = 6 * k
-        vi = int.from_bytes(raw[off : off + 3], "little", signed=True)
-        vq = int.from_bytes(raw[off + 3 : off + 6], "little", signed=True)
-        samples_i.append(vi / 8388608.0)
-        samples_q.append(vq / 8388608.0)
+    for vi, vq in struct.iter_unpack("<hh", raw[: n_frames * 4]):
+        samples_i.append(vi / 32768.0)
+        samples_q.append(vq / 32768.0)
 
     # Discard initial 0.4 s settle transient
     start = min(int(0.4 * rate), n_frames // 3)
@@ -157,6 +153,7 @@ def main() -> int:
     parser.add_argument("--port", help="CDC serial port (e.g. /dev/ttyACM0)")
     parser.add_argument("--alsa", help="ALSA device (e.g. plughw:1,0)")
     parser.add_argument("--freq", type=int, default=7_074_000, help="RX/TX frequency in Hz")
+    parser.add_argument("--rate", type=int, default=48_000, choices=(48000, 96000), help="Audio sample rate in Hz")
     parser.add_argument("--tone", type=float, default=1500.0, help="USB baseband tone in Hz")
     parser.add_argument("--gain", type=int, default=32, help="TXGAIN (0..255)")
     parser.add_argument("--pga", type=int, default=0, help="RX PGA code (0..15, 0=max gain)")
@@ -207,21 +204,25 @@ def main() -> int:
         assert_contains(send_cdc(ser, "REF,1"), "REF,1", "REF,1")
         assert_contains(send_cdc(ser, "TX,1"), "ERROR,TX rejected", "REF interlock")
         assert_contains(send_cdc(ser, "REF,0"), "REF,0", "REF,0")
+        dbg_pre_wd = parse_debug(send_cdc(ser, "DEBUG"))
+        tx_cnt_pre_wd = int(dbg_pre_wd.get("tx_cnt", "0"))
         assert_contains(send_cdc(ser, "TXTIMEOUT,300"), "TXTIMEOUT,300", "TXTIMEOUT,300")
         assert_contains(send_cdc(ser, "TX,1"), "TX,1", "Watchdog TX,1")
         time.sleep(0.55)
         dbg_wd = parse_debug(send_cdc(ser, "DEBUG"))
+        tx_cnt_post_wd = int(dbg_wd.get("tx_cnt", "0"))
         assert dbg_wd.get("tx") == "0" and dbg_wd.get("g28") == "1", f"Watchdog failed: {dbg_wd}"
+        assert tx_cnt_post_wd > tx_cnt_pre_wd, f"TX DMA stalled during watchdog test: pre={dbg_pre_wd}, post={dbg_wd}"
         assert_contains(send_cdc(ser, "TXTIMEOUT,180000"), "TXTIMEOUT,180000", "Restore timeout")
         print("4. REF interlock & watchdog OK in FDX mode")
 
-        # Simultaneous 48 kHz PureSignal TX->RX RF leakage test
-        tx_wav = "/tmp/dev_ice_fdx_tx_48000.wav"
-        rx_wav = "/tmp/dev_ice_fdx_rx_48000.wav"
-        write_iq_wav(tx_wav, 48000, args.tone, args.duration)
+        # Simultaneous 48 kHz or 96 kHz PureSignal TX->RX RF leakage test
+        tx_wav = f"/tmp/dev_ice_fdx_tx_{args.rate}.wav"
+        rx_wav = f"/tmp/dev_ice_fdx_rx_{args.rate}.wav"
+        write_iq_wav(tx_wav, args.rate, args.tone, args.duration)
 
         try:
-            assert_contains(send_cdc(ser, "RATE,48000"), "RATE,48000", "RATE,48000")
+            assert_contains(send_cdc(ser, f"RATE,{args.rate}"), f"RATE,{args.rate}", f"RATE,{args.rate}")
             assert_contains(send_cdc(ser, f"FREQ,{args.freq}"), str(args.freq), "FREQ")
             assert_contains(send_cdc(ser, "TXFREQ,0"), "0", "TXFREQ,0 (PureSignal)")
             assert_contains(send_cdc(ser, f"TXGAIN,{args.gain}"), f"TXGAIN,{args.gain}", "TXGAIN")
@@ -234,7 +235,7 @@ def main() -> int:
 
             rec_sec = max(1, int(round(args.duration)))
             rec_proc = subprocess.Popen(
-                ["arecord", "-D", alsa_dev, "-f", "S24_3LE", "-r", "48000", "-c", "2", "-d", str(rec_sec), rx_wav],
+                ["arecord", "-D", alsa_dev, "-f", "S16_LE", "-r", str(args.rate), "-c", "2", "-d", str(rec_sec), rx_wav],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
@@ -255,11 +256,13 @@ def main() -> int:
             dbg_after = parse_debug(send_cdc(ser, "DEBUG"))
             tx_cnt_after = int(dbg_after.get("tx_cnt", "0"))
             assert dbg_after.get("img") == "FDX", f"Expected FDX after streaming: {dbg_after}"
-            assert tx_cnt_after > tx_cnt_before, f"TX DMA did not advance: {dbg_after}"
+            assert tx_cnt_after > tx_cnt_before, (
+                f"TX DMA did not advance at {args.rate} Hz: before={dbg_before}, after={dbg_after}"
+            )
 
             peak, usb_db, lsb_db, supp_db, phase_deg = analyze_rx_wav(rx_wav, args.tone)
             print(
-                f"5. PureSignal RX capture @ 48 kHz (TXGAIN={args.gain}, PGA={args.pga}): "
+                f"5. PureSignal RX capture @ {args.rate} Hz (TXGAIN={args.gain}, PGA={args.pga}): "
                 f"peak={peak:.4f} FS, +{args.tone:.0f}Hz={usb_db:.2f} dBFS, "
                 f"-{args.tone:.0f}Hz={lsb_db:.2f} dBFS, supp={supp_db:.2f} dB, phase={phase_deg:.1f} deg"
             )
