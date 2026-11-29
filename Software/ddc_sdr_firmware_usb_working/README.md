@@ -1,5 +1,7 @@
 # Dev-iCE DDC SDR firmware
-
+/home/frohro/Classes/Digital_Design/pico-dev-ice/Software/ddc_sdr_firmware_usb_working/tools/99-ddc-sdr.rules
+/home/frohro/Classes/Digital_Design/pico-dev-ice/Software/ddc_sdr_firmware_usb_working/tools/bin2header.py
+/home/frohro/Classes/Digital_Design/pico-dev-ice/Software/ddc_sdr_firmware_usb_working/tools/dfu_fpga.py
 This application is the Dev-iCE successor to the earlier Si5351a/Tayloe/
 PCM1808 implementation. The FPGA replaces the Si5351a LO, Tayloe detector, and PCM1808 audio ADC path. It
 receives the FPGA's I/Q stream as PCM1808-compatible I2S and exposes the same

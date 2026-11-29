@@ -1,0 +1,4 @@
+# Allow members of plugdev/uaccess to load FPGA bitstreams (DFU) and RP2040 UF2 (BOOTSEL) without sudo.
+SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="b1c0", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="2e8a", ATTR{idProduct}=="0003", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="b1c0", MODE="0660", GROUP="dialout", TAG+="uaccess"

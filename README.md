@@ -45,7 +45,7 @@ I am not selling these, but the cost to order from JLCPCB for ten beards was abo
 
 ### The Transmit (TX) Path
 * **Topology:** `DAC` ➔ `Passive I-V` ➔ `Ethernet Transformer` ➔ `TX Switch` ➔ `Recon Sandbox` ➔ `TX Op-Amp (+12dB)` ➔ `T/R Switch` ➔ `SMA`.
-* **DAC (MS9708):** 8-bit, 32 MSPS Current-Steering DAC.
+* **DAC (MS9708):** 8-bit, 30.720 MSPS Current-Steering DAC.
 * Passive 50Ω resistors and an Ethernet transformer gracefully map the DAC's strict output compliance limits into a clean 1.0V p-p RF signal, which is then amplified to drive a 50-ohm antenna.
 
 ### Power Domains (Strict Isolation)
