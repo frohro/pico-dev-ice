@@ -10,7 +10,7 @@ The transceiver implements a classic software-defined quadrature architecture cl
 
 - **Receive (DDC):** RF $\rightarrow$ MS9280 8-bit 30.72 MSPS ADC $\rightarrow$ iCE40UP5K DDC (`ddc_sdr_fdx.bin` or `ddc_sdr_rx.bin`) $\rightarrow$ I2S (`[31:16]` 16-bit I/Q) $\rightarrow$ RP2040 PIO/DMA $\rightarrow$ 16-bit USB Audio Class 1 (UAC1) Capture $\rightarrow$ Quisk / SDR host.
 - **Transmit (DUC):** Quisk / host baseband I/Q $\rightarrow$ 16-bit USB UAC1 Playback (with asynchronous rate feedback) $\rightarrow$ RP2040 PIO/DMA $\rightarrow$ I2S (`[31:16]` 16-bit I/Q) $\rightarrow$ iCE40UP5K DUC (`ddc_sdr_fdx.bin` or `ddc_sdr_tx.bin`) $\rightarrow$ MS9708 8-bit 30.72 MSPS DAC $\rightarrow$ RF upconversion:
-  $$v(t) = \operatorname{Re}\!\left[(I(t) + j Q(t))\,e^{j 2\pi f_c t}\right] = I(t)\cos(2\pi f_c t) - Q(t)\sin(2\pi f_c t)$$
+  $$v(t) = \operatorname{Re}\left[(I(t) + j Q(t))\,e^{j 2\pi f_c t}\right] = I(t)\cos(2\pi f_c t) - Q(t)\sin(2\pi f_c t)$$
 
 Three stored FPGA bitstreams are embedded inside the unified RP2040 flash image (`ddc_sdr.uf2`):
 - **Full-Duplex Mode (`FPGA,FDX` — default when built with `ddc_sdr_fdx.bin`):** Both DDC RX and DUC TX run simultaneously inside the iCE40UP5K (`79%` LCs, `7/8` `SB_MAC16`, `5/30` EBRs). PTT (`TX,1` / `TX,0`) switches only `GPIO 28` and DAC gating in **~2–4 ms** without reloading FPGA CRAM or interrupting USB audio. When `TXFREQ,0` (PureSignal default), TX and RX wire-share the exact same NCO phase accumulator for zero-drift cycle-coherent predistortion feedback; when `TXFREQ,<hz>` differs, TX uses an independent split NCO (`0x07`).
