@@ -18973,6 +18973,12 @@
 		(uuid "dab40dfb-ab0f-45aa-90c3-72ac62bdecae")
 	)
 	(junction
+		(at 44.45 195.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dd9a7a62-2ea7-43f0-a8c7-6a0fabaf091c")
+	)
+	(junction
 		(at 91.44 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -21216,6 +21222,16 @@
 	)
 	(wire
 		(pts
+			(xy 41.91 195.58) (xy 44.45 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d189ae23-15f8-48e0-9d1e-91513c39910e")
+	)
+	(wire
+		(pts
 			(xy 415.29 63.5) (xy 387.35 63.5)
 		)
 		(stroke
@@ -21493,6 +21509,16 @@
 			(type default)
 		)
 		(uuid "fa4fd07b-4449-4f3e-b153-ce276414e238")
+	)
+	(wire
+		(pts
+			(xy 332.74 180.34) (xy 330.2 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa9d1f4c-7f5c-44e5-9d4d-abc46b7bddfb")
 	)
 	(wire
 		(pts
@@ -29609,16 +29635,6 @@
 		)
 		(uuid "03f9f888-e8da-4012-b773-f04dc23c3eea")
 	)
-	(label "40"
-		(at 330.2 180.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0571f28d-2395-4cf5-a5ee-45c3fe8a6109")
-	)
 	(label "AF_DAC_DATA"
 		(at 330.2 226.06 0)
 		(effects
@@ -29849,16 +29865,6 @@
 			(justify left bottom)
 		)
 		(uuid "23cf6786-c5c6-4b01-9c3f-6ff2eabebf2c")
-	)
-	(label "GP4"
-		(at 387.35 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "24802034-c5ff-47d5-81f1-1f10188938d3")
 	)
 	(label "SPI0_TX"
 		(at 405.13 73.66 0)
@@ -30252,16 +30258,6 @@
 			(justify right bottom)
 		)
 		(uuid "5b5475ee-15d7-4c94-b69b-68f31368fe5d")
-	)
-	(label "40"
-		(at 364.49 33.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5baf7c5f-99df-4cf5-a399-09cb60760f80")
 	)
 	(label "DB2"
 		(at 144.78 144.78 0)
@@ -30998,7 +30994,7 @@
 		)
 		(uuid "bf07e53d-d44b-4b71-9f90-ae52d640204a")
 	)
-	(label "GP4"
+	(label "SPI0_RX"
 		(at 314.96 193.04 180)
 		(effects
 			(font
@@ -39314,6 +39310,85 @@
 			(project "Pico-Dev-iCE"
 				(path "/7dfef218-ca21-47b0-a8d3-67c7d55cb9d2"
 					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 332.74 180.34 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "50667fc3-c05a-45dd-bed5-7bdef1e2fad6")
+		(property "Reference" "#PWR0124"
+			(at 332.74 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+4.7V"
+			(at 339.09 177.292 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 332.74 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 332.74 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 332.74 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "470ec799-6598-4012-a48c-026becda8e06")
+		)
+		(instances
+			(project "Pico-Dev-iCE"
+				(path "/7dfef218-ca21-47b0-a8d3-67c7d55cb9d2"
+					(reference "#PWR0124")
 					(unit 1)
 				)
 			)
