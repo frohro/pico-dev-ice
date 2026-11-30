@@ -1367,18 +1367,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "627efb1a-dfb9-4a05-9d57-70fe7f85642c")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25120"
 			(at 0 0 0)
 			(unlocked yes)
@@ -2123,18 +2111,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ca513c48-f5f7-4380-a871-1a983669e49c")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25120"
 			(at 0 0 90)
 			(unlocked yes)
@@ -2631,18 +2607,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6487d765-f363-4ee0-b9aa-8c1a077acf01")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 0)
 			(unlocked yes)
@@ -3015,18 +2979,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "26524da8-2356-47c0-bc23-e97ad9743544")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25120"
 			(at 0 0 270)
 			(unlocked yes)
@@ -3328,6 +3280,378 @@
 			(net "Net-(J5-In)")
 			(pintype "passive")
 			(uuid "04b659d5-b8b2-4153-b8c9-0b31de3f4410")
+		)
+		(embedded_fonts no)
+		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "PCM_JLCPCB:R_0402"
+		(layer "F.Cu")
+		(uuid "08f06eb3-c0a4-4f67-8b7d-a455bbafcc2c")
+		(at 87.045 124.585)
+		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+		(tags "resistor")
+		(property "Reference" "R29"
+			(at -1.05 -0.85 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c0ad4622-e36d-4e98-9cf1-49f08f4fa87d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22Ω"
+			(at 0 0.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "98d64c05-7eab-46c6-9ba5-832d11240ff6")
+			(effects
+				(font
+					(size 0.25 0.25)
+					(thickness 0.04)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311900_UNI-ROYAL-Uniroyal-Elec-0402WGF220JTCE_C25092.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "09f8f311-5874-414c-9d23-9d78542b225f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "62.5mW Thick Film Resistors 50V ±1% ±100ppm/°C 22Ω 0402 Chip Resistor - Surface Mount ROHS"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc1972d1-fadd-4bf0-add8-e539b42abe7e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25092"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2ed247c-5397-4203-8949-07b75f0adcd4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Stock" "7466061"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d50b4c84-ffbd-47e4-b688-ac3bdb7e970b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Price" "0.004USD"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "01ee8510-36e2-4abc-8a94-58099db52edc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Process" "SMT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b06e2c89-65ca-4735-b943-16f8957a648c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d53106d-1ab3-4bac-aacd-3dc829de919c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06af4329-788f-4875-b50f-01eb2e964ebc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e303fc1-b899-45fd-938d-8705101ea8f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "634c11b5-3d51-450d-9457-256261d6faab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d5081e6-d163-4d8a-a9ae-38db5250baa3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "0402WGF220JTCE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "706297e1-454b-46ea-af18-a8f59f3d31bc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Resistance" "22Ω"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "32f02d62-54ac-4f94-8753-900a88e5def9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Power(Watts)" "62.5mW"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6747288b-c36a-42bc-a01d-21872bfb991a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "077e11a6-d18f-462b-b62d-2d8f359f7531")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Overload Voltage (Max)" "50V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bcfa6320-b4dc-4f02-8c6f-5e2b5a03d0bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5553cf73-9078-4551-bad6-481b136d2c85")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "043c1090-556f-4a7f-8469-5cbb9bc72bb4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e65c1e6-ed18-4353-91f2-00bbe80f1377")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/07e38121-f815-4122-ab8c-7916d9dafc81")
+		(sheetname "/")
+		(sheetfile "Pico-Dev-iCE.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(solder_mask_margin 0.038)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.9 -0.4)
+			(end -0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "36df8a54-a516-4a8c-840f-e7cb26c663a3")
+		)
+		(fp_line
+			(start -0.9 -0.4)
+			(end 0.9 -0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "bfdeb88f-db27-4dbd-98c8-96b3f6f7f27c")
+		)
+		(fp_line
+			(start 0.9 -0.4)
+			(end 0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "66776dd6-c6b5-4ea1-b69d-43085987fbef")
+		)
+		(fp_line
+			(start 0.9 0.4)
+			(end -0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "a973b3bc-dbbc-4bef-9710-bc0890af4f3a")
+		)
+		(fp_rect
+			(start -0.53 -0.27)
+			(end 0.53 0.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c2dcd1a1-e1e4-4b3e-8fff-e73fdf496459")
+		)
+		(pad "1" smd roundrect
+			(at -0.5 0)
+			(size 0.56 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(U7A-IOT_45a_G1)")
+			(pintype "passive")
+			(uuid "737fbcdb-ce80-44d4-8f06-3dc8d912d314")
+		)
+		(pad "2" smd roundrect
+			(at 0.5 0)
+			(size 0.56 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/ADC_CLK")
+			(pintype "passive")
+			(uuid "34fa2517-fc3d-4c1f-a2e6-097ba8963f3c")
 		)
 		(embedded_fonts no)
 		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
@@ -4291,18 +4615,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "98ce2d7f-9ba2-480a-81cf-5d3465ddc3e8")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -6192,18 +6504,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "783bb241-c465-4efc-b57c-0c0723730381")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 180)
 			(unlocked yes)
@@ -6560,18 +6860,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "533b87ee-8bfd-4b40-9323-273207e6206b")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -7852,18 +8140,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "afd0b1e2-b42e-4815-b2b1-a8d7363cef60")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -9415,18 +9691,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "976e2e0e-6ed5-4d49-a61c-e45c346ebca3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C1509022"
 			(at 0 0 0)
 			(unlocked yes)
@@ -10883,18 +11147,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "36e14ee1-b8c5-4422-bc4b-1390ec164e70")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25092"
 			(at 0 0 0)
 			(unlocked yes)
@@ -11662,18 +11914,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d01b8ea3-a646-481a-a960-b078109e195b")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -12498,18 +12738,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 45)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d944a215-827d-4cde-9514-f3bad3ec9bea")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25091"
 			(at 0 0 225)
 			(unlocked yes)
@@ -12880,18 +13108,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1f5df324-4840-4fb9-a906-17b1afcff7f2")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -13695,390 +13911,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0402.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "PCM_JLCPCB:R_0402"
-		(layer "F.Cu")
-		(uuid "2157ae77-9825-4e87-b6bf-ac8cecae49f1")
-		(at 153.21 114.28)
-		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
-		(tags "resistor")
-		(property "Reference" "R30"
-			(at -1.05 -0.85 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "76634207-22c7-4639-a639-903096cd8b2b")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "330Ω"
-			(at 0 0.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8e941027-9470-48e6-a09b-0ab8f57bf659")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311900_UNI-ROYAL-Uniroyal-Elec-0402WGF3300TCE_C25104.pdf"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7477c158-f214-4102-a39b-28a333fecc94")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 330Ω 0402 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8ce6dcee-eef0-4932-8432-20466aa8ce17")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ed6addfb-0b81-400b-a345-e6f5ac47a8af")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
-		(property "LCSC" "C25104"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2a7af4a9-1b2d-42c2-815c-c06596a63959")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Stock" "1159127"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cb9e508f-0f63-4fd4-88f1-d64e95a10ef0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Price" "0.004USD"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "079b0288-f6ce-4479-af54-d6adbf17fb63")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Process" "SMT"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "98d4f6d2-b2af-415e-8e36-0e6ce56d2cba")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6d29719b-647a-4033-b34d-50acd4148dda")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Attrition Qty" "10"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f9ba6df0-c416-4ead-b6a6-b418a1d5e744")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "215f7126-eca1-4f6f-adbf-de398c555783")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "da1eea4b-5be2-4132-a886-b07cbf18c24f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bd006c6b-30cc-4558-b25b-643950a5fad7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Part" "0402WGF3300TCE"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8fcffa50-7b8a-41ef-ac0f-d8cd1d83c59c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Resistance" "330Ω"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "54900cc9-1adb-46c2-b677-187f2f231146")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Power(Watts)" "62.5mW"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c3c4600a-39a5-48a9-96d9-9487b315e4d2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9806b6b5-969d-4bbd-a0b0-d8a02d6ec8e4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Overload Voltage (Max)" "50V"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "49530916-d365-43e0-a123-102b2db273ee")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dd636fbf-ecaa-486e-b894-6964078ec858")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "27cc6200-c73f-4864-82b0-81c3d1b647c8")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Temperature Coefficient" "±100ppm/°C"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1f4ca236-5d4d-4e69-8673-7ed80c690683")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "R_*")
-		(path "/b7407123-1067-4c7b-861d-5cf304236b6d")
-		(sheetname "/")
-		(sheetfile "Pico-Dev-iCE.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
-		(solder_mask_margin 0.038)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.9 -0.4)
-			(end -0.9 0.4)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "b7da2975-a8e9-4c89-8fed-1d497c126108")
-		)
-		(fp_line
-			(start -0.9 -0.4)
-			(end 0.9 -0.4)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "2ff77549-64e8-41af-8174-86c1ac82cebd")
-		)
-		(fp_line
-			(start 0.9 -0.4)
-			(end 0.9 0.4)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "66129ae2-8802-401a-9e71-29189cb9e0e9")
-		)
-		(fp_line
-			(start 0.9 0.4)
-			(end -0.9 0.4)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "4736fcd1-e7b6-4ea8-bfe4-8101777ce145")
-		)
-		(fp_rect
-			(start -0.53 -0.27)
-			(end 0.53 0.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "17a59121-6dd3-4500-9f13-53e5576f74ec")
-		)
-		(pad "1" smd roundrect
-			(at -0.5 0)
-			(size 0.56 0.62)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "+3V3")
-			(pintype "passive")
-			(uuid "00806647-4750-4a06-8d6f-b766e2302f65")
-		)
-		(pad "2" smd roundrect
-			(at 0.5 0)
-			(size 0.56 0.62)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(D4-Pad2)")
-			(pintype "passive")
-			(uuid "338b8e96-48e7-4ff2-a3a3-26e269e0ac98")
-		)
-		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16308,18 +16140,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a04f2ec9-3a5a-4279-92f9-7b36e33c5857")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25741"
 			(at 0 0 0)
 			(unlocked yes)
@@ -16816,18 +16636,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "23f1595a-bffd-4fc4-a498-6bd3f731f2fe")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 180)
 			(unlocked yes)
@@ -17321,18 +17129,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 45)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9b3e3233-138b-41ae-b69c-77ec280ae911")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -18477,18 +18273,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6887f16a-2e6d-4a40-ab25-a0dc68036503")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -19646,18 +19430,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9bcd6ea5-3c8f-4ee6-a50e-178935fe4264")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25120"
 			(at 0 0 90)
 			(unlocked yes)
@@ -20402,18 +20174,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "32345963-28af-4eb9-ba83-2a543ca79fc8")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25741"
 			(at 0 0 0)
 			(unlocked yes)
@@ -20783,18 +20543,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ff75d246-7da0-45ed-8ea2-ee34a8e1fd19")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -21756,18 +21504,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a1410eac-1ed4-4647-a9e6-7ad09fc2e7d9")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(unlocked yes)
@@ -22130,18 +21866,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "b47dbbbf-8e81-49d7-bb5b-09a1e3217b89")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -23029,18 +22753,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a72cf78a-d75e-4b36-892c-9a8cc3dbca67")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25104"
 			(at 0 0 0)
 			(unlocked yes)
@@ -23413,18 +23125,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fe263030-a4de-4b97-ae06-801b3f495acb")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25092"
 			(at 0 0 270)
 			(unlocked yes)
@@ -23794,18 +23494,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "31b35cd5-1344-4b78-a45f-b05ab42f2d38")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -24611,18 +24299,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "ba2570d5-6d30-464d-b115-3b373a99b3a0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C2718488"
 			(at 0 0 90)
 			(unlocked yes)
@@ -25216,18 +24892,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e4cfd76c-b5c0-4444-b744-a5d09cdee29e")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -27390,18 +27054,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ebac73f1-aa2b-46ab-a8e0-3d5e346f9e92")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25092"
 			(at 0 0 270)
 			(unlocked yes)
@@ -27764,18 +27416,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "package/no_lead"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "b7621c64-8cc4-459c-96ad-9503cda41d9e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -28680,7 +28320,7 @@
 			(size 0.25 0.875)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7A-IOT_37a)")
+			(net "/D0")
 			(pinfunction "IOT_37a_23")
 			(pintype "bidirectional")
 			(uuid "7b3aa677-3498-4883-a46b-71e4a86da960")
@@ -28700,7 +28340,7 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/D0")
+			(net "/D1")
 			(pinfunction "IOT_36b_25")
 			(pintype "bidirectional")
 			(uuid "11ea3ade-7143-4070-a04d-68aed29d1d57")
@@ -28710,7 +28350,7 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/D1")
+			(net "/D2")
 			(pinfunction "IOT_39a_26")
 			(pintype "bidirectional")
 			(uuid "c687c8f6-8419-4d3f-b26f-9f6f743eda48")
@@ -28720,7 +28360,7 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/D2")
+			(net "/D3")
 			(pinfunction "IOT_38b_27")
 			(pintype "bidirectional")
 			(uuid "1eb320dc-aa1e-4cd7-9a7f-51442daf6a29")
@@ -28730,7 +28370,7 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/D3")
+			(net "/D4")
 			(pinfunction "IOT_41a_28")
 			(pintype "bidirectional")
 			(uuid "ee43501d-fb68-4aae-b87f-255a50c54016")
@@ -28760,7 +28400,7 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/D4")
+			(net "/D5")
 			(pinfunction "IOT_42b_31")
 			(pintype "bidirectional")
 			(uuid "335d6853-92ec-42ff-ab77-557d2e2f88e9")
@@ -28770,7 +28410,7 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/D5")
+			(net "/D6")
 			(pinfunction "IOT_43a_32")
 			(pintype "bidirectional")
 			(uuid "e84d5621-4bbd-4233-a8ed-9488cdbcf230")
@@ -28790,7 +28430,7 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/D6")
+			(net "/D7")
 			(pinfunction "IOT_44b_34")
 			(pintype "bidirectional")
 			(uuid "29f463c4-baf1-4ac7-81fe-d040d75ad141")
@@ -28800,7 +28440,7 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/D7")
+			(net "/CLK")
 			(pinfunction "IOT_46b_G0_35")
 			(pintype "bidirectional")
 			(uuid "b3f51239-1f3a-4be3-b8b6-e5e95de0632e")
@@ -28820,7 +28460,7 @@
 			(size 0.25 0.875)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/CLK")
+			(net "Net-(U7A-IOT_45a_G1)")
 			(pinfunction "IOT_45a_G1_37")
 			(pintype "bidirectional")
 			(uuid "7d354e0f-57f5-4de2-9da4-70f63dc0d474")
@@ -30019,18 +29659,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "4f86bd45-6d25-4d35-b03e-b180933405d3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -31467,18 +31095,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8f7238d6-2421-4e31-a400-0c0d93fb9f0f")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 180)
 			(unlocked yes)
@@ -31848,18 +31464,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9a07e403-7cf3-4f43-aeb4-a5e65e75602b")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -33011,18 +32615,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "b2d71f53-c74a-41b6-a40c-fc8f85da65a1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C2905423"
 			(at 0 0 270)
 			(unlocked yes)
@@ -33285,7 +32877,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/GP4")
+			(net "/SPI0_RX")
 			(pinfunction "Pin_6_6")
 			(pintype "passive")
 			(uuid "6121b1d5-667a-496d-9fe7-9ac73c06b211")
@@ -33511,18 +33103,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b55e1fd4-77e7-425d-8d60-a8fc32e86e2a")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -35950,18 +35530,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "425adaa6-4ad7-4310-bb2d-9f577c04d58e")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -38819,18 +38387,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 45)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "45921ae7-a364-410d-a5ed-6a405bf536aa")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25118"
 			(at 0 0 225)
 			(unlocked yes)
@@ -39121,7 +38677,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/GP4")
+			(net "/SPI0_RX")
 			(pintype "passive")
 			(uuid "c4e626c3-7b12-4837-9aa4-d8ec71b20568")
 		)
@@ -39569,18 +39125,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "9712132c-0260-4465-9e81-10f6455ef084")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C41417670"
 			(at 0 0 0)
 			(unlocked yes)
@@ -39980,18 +39524,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "df1edbc0-80ed-4333-879b-8209589377a9")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -41032,18 +40564,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "6679512c-6743-4325-8fdc-bac77618f673")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C49678"
 			(at 0 0 0)
 			(unlocked yes)
@@ -41967,18 +41487,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0e08ae27-bdad-46cb-a0b3-93d862377ac3")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25741"
 			(at 0 0 180)
 			(unlocked yes)
@@ -42747,18 +42255,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "98cae624-56f3-420c-8ba5-26861cdff7bd")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -43542,18 +43038,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 45)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1521423d-9bc5-45ff-ac85-de512450b734")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -45358,18 +44842,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "46a7823d-c9fc-4d53-93c9-9012ae6a0bbf")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "Digi-Key Part Number" ""
 			(at 0 0 0)
 			(unlocked yes)
@@ -46528,18 +46000,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3068e8eb-c543-45b4-a2aa-4e4f46cdec89")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(unlocked yes)
@@ -46902,18 +46362,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "crystal_resonator_oscillator"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e58cc7e7-a4fe-498f-b25c-053b34b82625")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -49232,18 +48680,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fd202a12-57e6-443b-82d4-dff163fd53f7")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25120"
 			(at 0 0 270)
 			(unlocked yes)
@@ -50944,18 +50380,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "50778214-019a-487e-a0d5-abf3305d3cda")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25120"
 			(at 0 0 270)
 			(unlocked yes)
@@ -52022,7 +51446,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/GP4")
+			(net "/SPI0_RX")
 			(pinfunction "GPIO4_6")
 			(pintype "bidirectional")
 			(uuid "550970b8-1cf6-4ea0-a5d5-8ebdb45444ae")
@@ -53514,18 +52938,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6d7df3ad-2873-4fe5-9508-7a4244099bda")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25741"
 			(at 0 0 0)
 			(unlocked yes)
@@ -53898,18 +53310,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "057d80a9-5571-4f9e-ac2e-11d4c5cd7150")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 180)
 			(unlocked yes)
@@ -54272,18 +53672,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "package/no_lead"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "7509c015-4095-40ba-b21e-1b375bc1f3f5")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -58036,18 +57424,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "616302aa-d403-421c-9c7b-1b8351ffe801")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25120"
 			(at 0 0 0)
 			(unlocked yes)
@@ -58417,18 +57793,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f832085a-e368-4bf3-8ce4-fbdf064aebaf")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -59712,18 +59076,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "373c5d5f-868a-4002-9bdf-5aa8ee87ca69")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(unlocked yes)
@@ -60494,18 +59846,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cafaf2c2-1273-4d06-bd29-6ecb13bbd1c1")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 180)
 			(unlocked yes)
@@ -60878,18 +60218,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dfd25fe0-e092-47f6-8387-dbc443391e6c")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 180)
 			(unlocked yes)
@@ -61207,390 +60535,6 @@
 	)
 	(footprint "PCM_JLCPCB:R_0402"
 		(layer "F.Cu")
-		(uuid "8aa13a85-727a-400b-89a5-875c11b45b35")
-		(at 133.54 134.32)
-		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
-		(tags "resistor")
-		(property "Reference" "R27"
-			(at -1.05 -0.85 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "3a44d181-5b8d-4062-9474-55b49e87d9be")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "330Ω"
-			(at 0 0.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a93a633f-79e5-4e02-bf6c-5490b4152c46")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311900_UNI-ROYAL-Uniroyal-Elec-0402WGF3300TCE_C25104.pdf"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fec1846c-3425-425a-b20f-f206e3c97db8")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 330Ω 0402 Chip Resistor - Surface Mount ROHS"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8d946641-cac4-4a06-a2ce-4c753dcf6b8f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f553156f-9798-40ca-ae65-8b603de7a69e")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
-		(property "LCSC" "C25104"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c143fe2e-ef91-4439-99ef-f4d6a93147a6")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Stock" "1159127"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2945e0b1-b858-413c-94c2-2cc507124ef8")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Price" "0.004USD"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "73a60198-d775-4d59-9fc6-e804204a00f3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Process" "SMT"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f37b493d-95ed-4c26-922c-ce7cdcc08d81")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3c246373-0397-434d-a598-4d7a3ab42869")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Attrition Qty" "10"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "866f1d48-0564-499f-83af-e7472c317243")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "957d828b-bc36-4229-bb55-e611bf6abfc0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e41c2031-ed5a-4b9c-9020-a4f9b67b9411")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ec5a96db-958f-49f2-8f1a-e5eaae183ed7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Part" "0402WGF3300TCE"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3769834b-6cfe-4d8b-87be-464a5625a90d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Resistance" "330Ω"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "57b19475-2a78-4834-95ed-12c8cfeb3575")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Power(Watts)" "62.5mW"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0e927719-e705-4097-aafe-3920c1e7d4b2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4ad189f2-0650-454d-bbbe-ff83917b4936")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Overload Voltage (Max)" "50V"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9b87492f-f6e5-4afa-b97c-ccfda801147f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0152817d-711a-43ca-bcd6-b56053654012")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "88b45f9d-5fe3-487d-9f6e-98b7561c304f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Temperature Coefficient" "±100ppm/°C"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "da6bc6fa-5d7f-4e89-8a49-8511171d1a69")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "R_*")
-		(path "/d9707223-7403-4789-8829-c96211f03b57")
-		(sheetname "/")
-		(sheetfile "Pico-Dev-iCE.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
-		(solder_mask_margin 0.038)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.9 -0.4)
-			(end -0.9 0.4)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "ee0d4873-a62d-46dd-bc74-2d0f5b970d22")
-		)
-		(fp_line
-			(start -0.9 -0.4)
-			(end 0.9 -0.4)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "8ba6d289-7993-44c3-8d22-f4031ed5d2fd")
-		)
-		(fp_line
-			(start 0.9 -0.4)
-			(end 0.9 0.4)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "7c5777c4-b722-4d04-8d0f-f953c8a6fd60")
-		)
-		(fp_line
-			(start 0.9 0.4)
-			(end -0.9 0.4)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "839c7148-eed2-4606-9508-560d9c275f2e")
-		)
-		(fp_rect
-			(start -0.53 -0.27)
-			(end 0.53 0.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "9f0c58ef-d2f3-468d-a9d9-90b8ceb47a5a")
-		)
-		(pad "1" smd roundrect
-			(at -0.5 0)
-			(size 0.56 0.62)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "+3V3")
-			(pintype "passive")
-			(uuid "ec0f6242-d47f-4d02-9b54-a9787cf1a204")
-		)
-		(pad "2" smd roundrect
-			(at 0.5 0)
-			(size 0.56 0.62)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(D3-Pad2)")
-			(pintype "passive")
-			(uuid "0339d15f-3894-412d-b145-e3dc7d728c88")
-		)
-		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "PCM_JLCPCB:R_0402"
-		(layer "F.Cu")
 		(uuid "8aac1222-a6f1-4c1f-ab8e-988c48c38f46")
 		(at 143.545 130.14)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -61643,18 +60587,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "75537754-9db1-4530-8e6c-053764087a23")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -63443,18 +62375,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a4c3f339-a3ec-44c1-adab-651bde6006de")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -65447,18 +64367,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "dbbe8064-bfaa-4185-a371-6acb1b267448")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/48946e56-e004-4035-9a82-30e09af92ded/c15906f0-632d-475a-a13a-e616a888d583")
 		(sheetname "/VDDA/")
@@ -66064,18 +64972,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9b19373c-0c3a-4f8e-803e-cfd4af930494")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -66902,18 +65798,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ecc9f450-4179-4763-8793-5a244af76452")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25120"
 			(at 0 0 0)
 			(unlocked yes)
@@ -67283,18 +66167,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 45)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3ec9dc17-e0ef-4c52-b876-47bf17c5b113")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -70090,18 +68962,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "531511a5-6a22-4ef8-ad20-0d8d2266a8d9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C2718488"
 			(at 0 0 0)
 			(unlocked yes)
@@ -70716,6 +69576,378 @@
 	)
 	(footprint "PCM_JLCPCB:R_0402"
 		(layer "F.Cu")
+		(uuid "a5c8364d-35ea-494f-a35b-c8a07f15f73b")
+		(at 133.46 134.34)
+		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+		(tags "resistor")
+		(property "Reference" "R94"
+			(at -1.05 -0.85 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "87b5cd5d-68c5-47ff-b53c-c6cb646d8a70")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3.3kΩ"
+			(at 0 0.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "83dbcfd5-cf4d-4643-b6a6-4aa9849ba452")
+			(effects
+				(font
+					(size 0.25 0.25)
+					(thickness 0.04)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF3301TCE_C25890.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af86ebea-e219-4029-aa56-31e795b9f0fe")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 3.3kΩ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c386fdb-4706-47c8-a60c-f0b144db5a41")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25890"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5ba7423-fd96-4063-993a-85eca9955961")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Stock" "967219"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5be583fa-e75c-402b-876f-38d4bc17a32f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Price" "0.004USD"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4eaf7f86-43ae-4e07-a433-6d745a19897d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Process" "SMT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71910aa1-233f-4c6c-be42-76eb7227ba4b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6c26ede-0588-428a-8d7d-d639f5f575dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c7c979b-c1a5-4bca-af49-6bdddfe9352c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3a77d624-4f7e-4ed3-8a82-f2d14d134e04")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "610b55be-6c27-4ca0-9c03-a30353f7e765")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8585cedb-21a8-4d52-ad0b-92e2bada863a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "0402WGF3301TCE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b42c429-ea32-4342-b7e6-5a38288b1e85")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Resistance" "3.3kΩ"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c637f84-d361-4615-80fb-0d81cde25b7e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Power(Watts)" "62.5mW"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7c24679-e707-4f10-80d1-a6697f07d830")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "127c8084-1332-4784-a8a0-9364b89b2824")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Overload Voltage (Max)" "50V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ac69dfa-00af-44b3-8492-6001a3866bf1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1181695-df21-437b-bc5d-a6d93dc6ff29")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc349df2-8ba0-4372-9a40-3bb6a295ed46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c98b210-956f-42d4-99b8-5e4520dc2797")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/e397cb73-0af1-4e7d-8db9-09496c7deb94")
+		(sheetname "/")
+		(sheetfile "Pico-Dev-iCE.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(solder_mask_margin 0.038)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.9 -0.4)
+			(end -0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "e238824d-75f1-4184-bbd6-f611ad948655")
+		)
+		(fp_line
+			(start -0.9 -0.4)
+			(end 0.9 -0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "78368250-760d-47d7-8942-675141db94b7")
+		)
+		(fp_line
+			(start 0.9 -0.4)
+			(end 0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "7573e1c9-6d1d-4f38-89a0-e673e7f24b16")
+		)
+		(fp_line
+			(start 0.9 0.4)
+			(end -0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "c6a82b84-c437-4d25-8fe9-287da5da033c")
+		)
+		(fp_rect
+			(start -0.53 -0.27)
+			(end 0.53 0.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9e7c81ef-fa55-4b91-818d-45b1eba5ddad")
+		)
+		(pad "1" smd roundrect
+			(at -0.5 0)
+			(size 0.56 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+3V3")
+			(pintype "passive")
+			(uuid "b6d8ca0d-23f8-424a-a9a3-88a40de57737")
+		)
+		(pad "2" smd roundrect
+			(at 0.5 0)
+			(size 0.56 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(D3-Pad2)")
+			(pintype "passive")
+			(uuid "0dbd275d-f768-4e8b-bb5e-17351cf36e5a")
+		)
+		(embedded_fonts no)
+		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "PCM_JLCPCB:R_0402"
+		(layer "F.Cu")
 		(uuid "a613efbd-c3d4-462d-be9e-044c2a7d7bb2")
 		(at 177.25 136.22 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -70768,18 +70000,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5145e02c-d15d-413d-9c3f-206377f38e45")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -72255,18 +71475,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "6e0dab92-1f11-4c74-b84c-09670d01d6cd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C2718488"
 			(at 0 0 90)
 			(unlocked yes)
@@ -72467,7 +71675,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(Je3-Pin_2-Pad2)")
+			(net "GND")
 			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(uuid "75c4d1f6-294c-4ae7-a665-31ecacb2d966")
@@ -72561,18 +71769,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5a735608-6027-46d2-9ae2-eed5cfb15af9")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -76680,18 +75876,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7f53d442-e5bb-499c-880d-b949aacebb36")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 0)
 			(unlocked yes)
@@ -77061,18 +76245,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "02d954dc-9f2b-4d20-a108-08c9502d40be")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -77993,18 +77165,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "79b2dce0-c78a-4e11-83a4-ee2989453f4f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -79519,6 +78679,378 @@
 			)
 		)
 	)
+	(footprint "PCM_JLCPCB:R_0402"
+		(layer "F.Cu")
+		(uuid "b9b2068d-aa55-4f0d-a055-d8c5216e89d6")
+		(at 153.33 114.25)
+		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+		(tags "resistor")
+		(property "Reference" "R30"
+			(at -1.05 -0.85 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3cca3350-f3bc-4f84-8f08-defea6954093")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3.3kΩ"
+			(at 0 0.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59a8eb1d-9a53-4125-88bb-4b5c0ddfe05d")
+			(effects
+				(font
+					(size 0.25 0.25)
+					(thickness 0.04)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF3301TCE_C25890.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eab21ce9-506e-4f3e-9187-7056e24e5cf4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 3.3kΩ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bea38712-8e72-4158-9eb9-5cf9c8aeec8c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25890"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c829aa31-9f09-4a85-978e-1be043af402b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Stock" "967219"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "05b080d3-0290-47ce-a5f5-d239887c66ac")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Price" "0.004USD"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "89dba57d-4a90-46ce-9850-ee3d2159e39b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Process" "SMT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "959a189c-6fa7-45a7-a10c-19915c5248a2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "13f53ab7-81bc-404a-b372-331a72a187e8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50f2f10d-812d-412c-a0a9-c89905c1f329")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb36d76e-126e-4e7a-b6e5-30f80916b72d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b99f01b-4763-4fc4-b8b6-6a9679c3b6f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "39818869-9f9f-4272-8e68-11eded68216d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "0402WGF3301TCE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0afb035b-cc55-46e4-bf59-f9c3e627b2f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Resistance" "3.3kΩ"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "453bdfbd-352e-4c19-b9c4-05b2892a33bf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Power(Watts)" "62.5mW"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "781719a5-ee77-44d1-9c28-a65998102a73")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a2679d4-89a7-4b6a-8c66-714fd0781291")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Overload Voltage (Max)" "50V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b67fed60-2ad7-4e61-9dec-5534132f1733")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7aff511f-48e2-45ae-99fb-decd1159380d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06361b80-da3a-442a-88da-58a26e26b550")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f437f56-d9f7-4661-af0a-0042a2cd5b18")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/8f050a21-7ae2-486c-88e5-6f3d090310c7")
+		(sheetname "/")
+		(sheetfile "Pico-Dev-iCE.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(solder_mask_margin 0.038)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.9 -0.4)
+			(end -0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "7b0ec103-dbcf-4ea5-8b7f-cbfa3c73330d")
+		)
+		(fp_line
+			(start -0.9 -0.4)
+			(end 0.9 -0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "eeaed4e1-dcd8-4845-9e14-0ae5327d01c6")
+		)
+		(fp_line
+			(start 0.9 -0.4)
+			(end 0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "72639b01-2f1f-4199-bdc3-71a54919d11b")
+		)
+		(fp_line
+			(start 0.9 0.4)
+			(end -0.9 0.4)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "31d46b98-1e0b-4fef-89c9-973378026f56")
+		)
+		(fp_rect
+			(start -0.53 -0.27)
+			(end 0.53 0.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "7f30a772-bfdd-455a-9bf9-9075af8fd220")
+		)
+		(pad "1" smd roundrect
+			(at -0.5 0)
+			(size 0.56 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+3V3")
+			(pintype "passive")
+			(uuid "9e472ddc-e1b4-4560-8536-5a0241b320f6")
+		)
+		(pad "2" smd roundrect
+			(at 0.5 0)
+			(size 0.56 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(D4-Pad2)")
+			(pintype "passive")
+			(uuid "a8edaf1d-7dc2-4948-bffe-69229d6e6dbb")
+		)
+		(embedded_fonts no)
+		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "PCM_JLCPCB:SOT-363_SC-70-6"
 		(layer "F.Cu")
 		(uuid "b9b395b9-d60d-465f-a2a5-788fef4255c1")
@@ -80499,18 +80031,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "ca8dbb02-c8c1-4d27-8abb-db03e84533ce")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -81876,18 +81396,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "caeff45f-881a-448a-997d-795b1a8c72d9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C126713"
 			(at 0 0 180)
 			(unlocked yes)
@@ -82731,18 +82239,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "06ae2824-d6be-4b3a-bc2e-c6f1cdfc8853")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -85365,18 +84861,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d6f092c7-8a69-4b36-b7bb-72fbf1b1aa6e")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25741"
 			(at 0 0 180)
 			(unlocked yes)
@@ -87003,18 +86487,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c6634796-e35f-4319-bd90-37316a8dfddc")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25077"
 			(at 0 0 90)
 			(unlocked yes)
@@ -87750,18 +87222,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "007c47ec-bbc3-4ab7-a9fd-7b5a18eb46d8")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -89540,18 +89000,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "12da9004-37c2-4a47-99f0-f0b78d03d44f")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -93247,18 +92695,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3870a817-7b0c-4be2-9028-1e47f809ece6")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(unlocked yes)
@@ -93624,18 +93060,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "ed872a78-316d-406c-86c5-2543ad21a5ac")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C52148815"
 			(at 0 0 90)
 			(unlocked yes)
@@ -93968,18 +93392,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "63042fee-a916-42bd-b3e6-c0784d2735d3")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -95489,18 +94901,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d6930fe1-e008-4042-bf43-3de1c421c91d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C2718488"
 			(at 0 0 0)
 			(unlocked yes)
@@ -96603,18 +96003,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6d579172-c47d-4d32-b1b5-f528677be04c")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25741"
 			(at 0 0 90)
 			(unlocked yes)
@@ -97407,18 +96795,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "24dd8653-b679-4399-a8af-0d361e0d5ad7")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -98939,18 +98315,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "084b50ed-6b7f-4921-897f-83657390b020")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -100804,18 +100168,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "01c5f205-3dba-4cf1-8b23-91f661081940")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(unlocked yes)
@@ -101596,18 +100948,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0a6e7b54-983c-4c50-9863-8022bdc34263")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -102417,18 +101757,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c41d5a5d-d277-4a29-bb83-ce85b6826415")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -104034,18 +103362,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "81f9a6dc-d29d-4ea3-98f6-381eb8bf6d73")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -109375,18 +108691,6 @@
 				)
 			)
 		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0bd53f31-05be-495a-98d8-16ffa1bddc39")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
 		(property "LCSC" "C25092"
 			(at 0 0 270)
 			(unlocked yes)
@@ -113201,18 +112505,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field4" "${REFERENCE}"
-			(at 0 -0.25 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "693132d7-345e-4b16-a711-2554d2592fd1")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
 				)
 			)
 		)
@@ -129982,14 +129274,6 @@
 		(uuid "f43353de-d2ca-481d-971c-a3212aae34d1")
 	)
 	(segment
-		(start 133.18 113.56)
-		(end 133.18 113.122501)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "Net-(U7A-IOT_37a)")
-		(uuid "645210d0-2255-4bb2-ad49-19a1c9bd0044")
-	)
-	(segment
 		(start 129.486294 113.1725)
 		(end 129.033794 112.72)
 		(width 0.125)
@@ -133206,6 +132490,14 @@
 		(uuid "3114950d-a2a6-485a-8dc5-a1ff815d4adc")
 	)
 	(segment
+		(start 133.18 113.56)
+		(end 133.18 113.122501)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/D0")
+		(uuid "645210d0-2255-4bb2-ad49-19a1c9bd0044")
+	)
+	(segment
 		(start 119.715 120.665001)
 		(end 119.715 121.4525)
 		(width 0.1)
@@ -133382,14 +132674,6 @@
 		(uuid "2f87c781-04f7-488c-b57f-f5cff1362307")
 	)
 	(segment
-		(start 131.9925 115.7475)
-		(end 131.576204 115.7475)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "/D3")
-		(uuid "35628c7c-f998-4342-82e7-3d02064087c8")
-	)
-	(segment
 		(start 121.665 120.993976)
 		(end 125.412976 117.246)
 		(width 0.1)
@@ -133444,6 +132728,14 @@
 		(layer "F.Cu")
 		(net "/D4")
 		(uuid "2aa965d8-c279-46ec-b06a-73aca141954f")
+	)
+	(segment
+		(start 131.9925 115.7475)
+		(end 131.576204 115.7475)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "/D4")
+		(uuid "35628c7c-f998-4342-82e7-3d02064087c8")
 	)
 	(segment
 		(start 122.315 121.4525)
@@ -134812,134 +134104,6 @@
 		(layer "B.Cu")
 		(net "/SDA")
 		(uuid "dbafa164-0eee-4579-991f-95e1b1bbadfe")
-	)
-	(segment
-		(start 157.77099 90.0695)
-		(end 158.3805 90.67901)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "262bdead-7f92-440c-a7a3-62240a8117ad")
-	)
-	(segment
-		(start 168.103156 92.706828)
-		(end 168.796828 93.4005)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "3e0923cd-cf90-4446-8e77-fd350c84573d")
-	)
-	(segment
-		(start 168.796828 93.4005)
-		(end 169.203172 93.4005)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "4d6a6ceb-e1cb-4d25-8eee-e5ef725da6e0")
-	)
-	(segment
-		(start 183.6125 92.7775)
-		(end 185.28 91.11)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "510da58f-3afa-4c37-8338-1b51b377b04d")
-	)
-	(segment
-		(start 148.441 90.91751)
-		(end 149.28901 90.0695)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "573d35aa-0248-4661-9362-4346306126fb")
-	)
-	(segment
-		(start 160.69751 93.858)
-		(end 165.545196 93.858)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "5918ecb9-0951-4582-a3fd-072d5ac31f6c")
-	)
-	(segment
-		(start 185.35 91.04)
-		(end 185.28 91.11)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "916842b7-27d8-4834-93ed-7341c343b5b3")
-	)
-	(segment
-		(start 158.3805 90.67901)
-		(end 158.3805 91.54099)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "9552a7e6-3549-4cc6-a100-91bf354db639")
-	)
-	(segment
-		(start 166.696368 92.706828)
-		(end 168.103156 92.706828)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "b7acb8d4-1848-4c28-98af-f32ea0fbb8d0")
-	)
-	(segment
-		(start 165.545196 93.858)
-		(end 166.696368 92.706828)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "bf15ed7d-fc55-4ee0-b2d5-67b122619846")
-	)
-	(segment
-		(start 158.3805 91.54099)
-		(end 160.69751 93.858)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "c151308f-1e0f-4169-9119-0d99fd747e1a")
-	)
-	(segment
-		(start 148.441 102.069)
-		(end 148.441 90.91751)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "c5dfd0e4-b06b-4df3-9471-f3c36fe76ebc")
-	)
-	(segment
-		(start 138.983553 111.526447)
-		(end 148.441 102.069)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "da3a0de9-ec2f-4f2c-8731-ae3534c12cf1")
-	)
-	(segment
-		(start 149.28901 90.0695)
-		(end 157.77099 90.0695)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "e5c7688e-2716-47f1-abb5-f0f64b1a7cf1")
-	)
-	(segment
-		(start 169.203172 93.4005)
-		(end 169.826172 92.7775)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "e9205faf-03d1-4d90-8307-6155377e4ce2")
-	)
-	(segment
-		(start 169.826172 92.7775)
-		(end 183.6125 92.7775)
-		(width 0.127)
-		(layer "F.Cu")
-		(net "/GP4")
-		(uuid "f0b571a4-4ea8-4ad3-918e-e4ea96320c71")
 	)
 	(segment
 		(start 172.58 91.11)
@@ -138980,6 +138144,134 @@
 		(layer "F.Cu")
 		(net "Net-(U14-Pad4)")
 		(uuid "cf80d0f0-b596-499d-9fc9-fcdbd6209ce9")
+	)
+	(segment
+		(start 157.77099 90.0695)
+		(end 158.3805 90.67901)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "262bdead-7f92-440c-a7a3-62240a8117ad")
+	)
+	(segment
+		(start 168.103156 92.706828)
+		(end 168.796828 93.4005)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "3e0923cd-cf90-4446-8e77-fd350c84573d")
+	)
+	(segment
+		(start 168.796828 93.4005)
+		(end 169.203172 93.4005)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "4d6a6ceb-e1cb-4d25-8eee-e5ef725da6e0")
+	)
+	(segment
+		(start 183.6125 92.7775)
+		(end 185.28 91.11)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "510da58f-3afa-4c37-8338-1b51b377b04d")
+	)
+	(segment
+		(start 148.441 90.91751)
+		(end 149.28901 90.0695)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "573d35aa-0248-4661-9362-4346306126fb")
+	)
+	(segment
+		(start 160.69751 93.858)
+		(end 165.545196 93.858)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "5918ecb9-0951-4582-a3fd-072d5ac31f6c")
+	)
+	(segment
+		(start 185.35 91.04)
+		(end 185.28 91.11)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "916842b7-27d8-4834-93ed-7341c343b5b3")
+	)
+	(segment
+		(start 158.3805 90.67901)
+		(end 158.3805 91.54099)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "9552a7e6-3549-4cc6-a100-91bf354db639")
+	)
+	(segment
+		(start 166.696368 92.706828)
+		(end 168.103156 92.706828)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "b7acb8d4-1848-4c28-98af-f32ea0fbb8d0")
+	)
+	(segment
+		(start 165.545196 93.858)
+		(end 166.696368 92.706828)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "bf15ed7d-fc55-4ee0-b2d5-67b122619846")
+	)
+	(segment
+		(start 158.3805 91.54099)
+		(end 160.69751 93.858)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "c151308f-1e0f-4169-9119-0d99fd747e1a")
+	)
+	(segment
+		(start 148.441 102.069)
+		(end 148.441 90.91751)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "c5dfd0e4-b06b-4df3-9471-f3c36fe76ebc")
+	)
+	(segment
+		(start 138.983553 111.526447)
+		(end 148.441 102.069)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "da3a0de9-ec2f-4f2c-8731-ae3534c12cf1")
+	)
+	(segment
+		(start 149.28901 90.0695)
+		(end 157.77099 90.0695)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "e5c7688e-2716-47f1-abb5-f0f64b1a7cf1")
+	)
+	(segment
+		(start 169.203172 93.4005)
+		(end 169.826172 92.7775)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "e9205faf-03d1-4d90-8307-6155377e4ce2")
+	)
+	(segment
+		(start 169.826172 92.7775)
+		(end 183.6125 92.7775)
+		(width 0.127)
+		(layer "F.Cu")
+		(net "/SPI0_RX")
+		(uuid "f0b571a4-4ea8-4ad3-918e-e4ea96320c71")
 	)
 	(zone
 		(net "GND")
