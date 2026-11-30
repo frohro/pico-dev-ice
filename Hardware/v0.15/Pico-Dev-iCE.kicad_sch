@@ -20009,6 +20009,16 @@
 	)
 	(wire
 		(pts
+			(xy 271.78 74.93) (xy 264.16 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76ac846b-ce98-48db-84cb-ab550589eeb1")
+	)
+	(wire
+		(pts
 			(xy 156.21 81.28) (xy 168.91 81.28)
 		)
 		(stroke
@@ -20179,7 +20189,7 @@
 	)
 	(wire
 		(pts
-			(xy 280.67 74.93) (xy 264.16 74.93)
+			(xy 280.67 74.93) (xy 279.4 74.93)
 		)
 		(stroke
 			(width 0)
@@ -20329,7 +20339,7 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 57.15) (xy 264.16 57.15)
+			(xy 264.16 57.15) (xy 280.67 57.15)
 		)
 		(stroke
 			(width 0)
@@ -20376,16 +20386,6 @@
 			(type default)
 		)
 		(uuid "95d11639-0a6f-4f16-9858-266d13809732")
-	)
-	(wire
-		(pts
-			(xy 280.67 57.15) (xy 279.4 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9754a7a4-a3cd-4aea-b012-93917bdb595a")
 	)
 	(wire
 		(pts
@@ -29404,7 +29404,7 @@
 		(uuid "10c6a7f8-0ea8-44ec-86df-6b77f38962a9")
 	)
 	(label "D0"
-		(at 264.16 54.61 0)
+		(at 264.16 57.15 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -29734,7 +29734,7 @@
 		(uuid "40229c84-1f7e-474c-b4bd-0c635b32a3ec")
 	)
 	(label "ADC_CLK"
-		(at 264.16 57.15 0)
+		(at 264.16 74.93 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -29744,7 +29744,7 @@
 		(uuid "42188873-e4d8-4ae1-adc7-c8aed165ae1e")
 	)
 	(label "D4"
-		(at 264.16 67.31 0)
+		(at 264.16 64.77 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -29957,7 +29957,7 @@
 		(uuid "5cd52cdb-5dba-4e44-9e2b-5e7075fe0c10")
 	)
 	(label "D1"
-		(at 264.16 62.23 0)
+		(at 264.16 54.61 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -30229,7 +30229,7 @@
 		(uuid "82ee9894-6df5-438a-b08d-46dd6b29c9ca")
 	)
 	(label "D5"
-		(at 264.16 69.85 0)
+		(at 264.16 67.31 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -30259,7 +30259,7 @@
 		(uuid "87d74335-a770-48ff-a5e8-a82d97f82a84")
 	)
 	(label "D6"
-		(at 264.16 72.39 0)
+		(at 264.16 69.85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -30510,7 +30510,7 @@
 		(uuid "ae838879-bd0d-4f1d-b332-725783bc074f")
 	)
 	(label "D3"
-		(at 264.16 64.77 0)
+		(at 264.16 59.69 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -30590,7 +30590,7 @@
 		(uuid "b9804bc7-6336-48d1-9b16-4d7cf6365618")
 	)
 	(label "D2"
-		(at 264.16 59.69 0)
+		(at 264.16 62.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -30876,7 +30876,7 @@
 		(uuid "e7cf207e-6438-4204-9b82-ed179805abaa")
 	)
 	(label "CLK"
-		(at 264.16 74.93 0)
+		(at 264.16 77.47 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -30936,7 +30936,7 @@
 		(uuid "f678b94d-0bad-464d-99be-4f0ba792bbe7")
 	)
 	(label "D7"
-		(at 264.16 77.47 0)
+		(at 264.16 72.39 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -32001,7 +32001,7 @@
 	)
 	(symbol
 		(lib_id "PCM_JLCPCB-Resistors:0402,22Ω")
-		(at 275.59 57.15 270)
+		(at 275.59 74.93 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -32012,7 +32012,7 @@
 		(dnp no)
 		(uuid "07e38121-f815-4122-ab8c-7916d9dafc81")
 		(property "Reference" "R29"
-			(at 270.764 58.42 90)
+			(at 270.764 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32022,7 +32022,7 @@
 			)
 		)
 		(property "Value" "22Ω"
-			(at 275.59 57.15 90)
+			(at 275.59 74.93 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -32032,7 +32032,7 @@
 			)
 		)
 		(property "Footprint" "PCM_JLCPCB:R_0402"
-			(at 275.59 58.928 90)
+			(at 275.59 76.708 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32043,7 +32043,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311900_UNI-ROYAL-Uniroyal-Elec-0402WGF220JTCE_C25092.pdf"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32054,7 +32054,7 @@
 			)
 		)
 		(property "Description" "62.5mW Thick Film Resistors 50V ±1% ±100ppm/°C 22Ω 0402 Chip Resistor - Surface Mount ROHS"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32065,7 +32065,7 @@
 			)
 		)
 		(property "LCSC" "C25092"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32076,7 +32076,7 @@
 			)
 		)
 		(property "Stock" "7466061"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32087,7 +32087,7 @@
 			)
 		)
 		(property "Price" "0.004USD"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32098,7 +32098,7 @@
 			)
 		)
 		(property "Process" "SMT"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32109,7 +32109,7 @@
 			)
 		)
 		(property "Minimum Qty" "20"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32120,7 +32120,7 @@
 			)
 		)
 		(property "Attrition Qty" "10"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32131,7 +32131,7 @@
 			)
 		)
 		(property "Class" "Basic Component"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32142,7 +32142,7 @@
 			)
 		)
 		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32153,7 +32153,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32164,7 +32164,7 @@
 			)
 		)
 		(property "Part" "0402WGF220JTCE"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32175,7 +32175,7 @@
 			)
 		)
 		(property "Resistance" "22Ω"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32186,7 +32186,7 @@
 			)
 		)
 		(property "Power(Watts)" "62.5mW"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32197,7 +32197,7 @@
 			)
 		)
 		(property "Type" "Thick Film Resistors"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32208,7 +32208,7 @@
 			)
 		)
 		(property "Overload Voltage (Max)" "50V"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32219,7 +32219,7 @@
 			)
 		)
 		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32230,7 +32230,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32241,7 +32241,7 @@
 			)
 		)
 		(property "Temperature Coefficient" "±100ppm/°C"
-			(at 275.59 57.15 0)
+			(at 275.59 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
