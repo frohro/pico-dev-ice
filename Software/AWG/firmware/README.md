@@ -2,13 +2,39 @@
 
 The AWG firmware is CDC-only and intentionally does not depend on SDR audio streaming.
 
+## Build
+
+The project uses the Raspberry Pi Pico SDK checked out under
+`Software/pico-ice-sdk/lib/pico-sdk` and selects the `pico_dev_ice` board.
+From a fresh clone, initialize the SDK's nested dependencies first:
+
+```sh
+git submodule update --init --recursive
+```
+
+```sh
+cd Software/AWG/firmware
+cmake -S . -B build -DPICO_BOARD=pico_dev_ice
+cmake --build build -j
+```
+
+The resulting UF2 image is `build/awg_firmware.uf2`. To use a different Pico SDK
+checkout, pass its location when configuring:
+
+```sh
+cmake -S . -B build \
+  -DPICO_BOARD=pico_dev_ice \
+  -DPICO_SDK_PATH=/path/to/pico-sdk
+```
+
+Build requirements are CMake, Ninja or Make, and the Arm GNU toolchain.
+
 ## Current state
 
 - Implemented: TinyUSB CDC command parser, safe output-off behavior, 32-bit frequency FCW conversion, waveform/amplitude/output/test registers, runtime SPI framing, and disconnect-safe output disable.
 - Requires integration: load the AWG FPGA `.bin` from stored firmware or DFU and set `fpga_ready=true` after successful CRAM programming.
-- Not included in this first shell: a USB descriptor/binary build, DFU image embedding, and board SDK CMake wiring.
-
-The Pico SDK/pico-ice-sdk availability in this checkout is incomplete for direct firmware compilation, so build integration should reuse the known paths in `Software/transceiver/firmware` once a local SDK checkout is confirmed.
+- Included: Pico SDK CMake wiring, a CDC/CRAM-DFU USB device descriptor, and UF2 output generation.
+- Not included: automatic embedding of the FPGA `.bin`; program the FPGA through CRAM DFU first.
 
 ## SPI pins
 

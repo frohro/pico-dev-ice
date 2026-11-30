@@ -20,7 +20,7 @@ import pyqtgraph as pg
 ROOT = __file__.replace("gui/awg_gui.py", "")
 sys.path.insert(0, ROOT)
 
-from awg_protocol import WAVEFORMS, frequency_to_fcw  # noqa: E402
+from awg_protocol import frequency_to_fcw, status_has_ready_fpga  # noqa: E402
 from gui.awg_serial import AwgSerial  # noqa: E402
 
 
@@ -94,6 +94,11 @@ class AwgWindow(QWidget):
         try:
             self.serial.open()
             self.serial.send("VER")
+            status = self.serial.send("STATUS")
+            if not status_has_ready_fpga(status):
+                raise RuntimeError(
+                    "FPGA bitstream is not loaded; load gateware/awg.bin with DFU first"
+                )
             self.serial.send("OUTPUT,0")
             self.connected = True
             self.status.setText("AWG connected")
@@ -133,6 +138,7 @@ class AwgWindow(QWidget):
             self.serial.send(f"WAVE,{name}")
             self.serial.send(f"FCW,{fcw}")
             self.serial.send(f"AMP,{self.amplitude.value()}")
+            self.serial.send("TEST,3")
         except Exception as exc:
             self.status.setText(f"Error: {exc}")
 

@@ -17,30 +17,37 @@ module awg_spi_parser (
     output reg cmd_test_valid,
     output reg [1:0] cmd_test
 );
-    reg [7:0] spi_shift;
-    reg [2:0] bit_count;
-    reg [2:0] byte_count;
-    reg frame_ok;
-    reg frame_done;
-    reg [7:0] spi_command;
-    reg [31:0] spi_value;
-    reg [7:0] shadow_command;
-    reg [31:0] shadow_value;
-    reg spi_commit_toggle;
-    reg commit_sync_1;
-    reg commit_sync_2;
-    reg commit_seen;
+    reg [7:0] spi_shift = 8'd0;
+    reg [2:0] bit_count = 3'd0;
+    reg [2:0] byte_count = 3'd0;
+    reg frame_ok = 1'b1;
+    reg frame_done = 1'b0;
+    reg [7:0] spi_command = 8'd0;
+    reg [31:0] spi_value = 32'd0;
+    reg [7:0] shadow_command = 8'd0;
+    reg [31:0] shadow_value = 32'd0;
+    reg spi_commit_toggle = 1'b0;
+    reg commit_sync_1 = 1'b0;
+    reg commit_sync_2 = 1'b0;
+    reg commit_seen = 1'b0;
 
     wire [7:0] received_byte = {spi_shift[6:0], spi_mosi};
-    wire parser_reset_n = reset_n && !spi_csn;
     assign spi_miso = 1'b0;
 
-    always @(posedge spi_sck or negedge parser_reset_n) begin
-        if (!parser_reset_n) begin
+    always @(posedge spi_sck or negedge reset_n) begin
+        if (!reset_n) begin
             spi_shift <= 0; bit_count <= 0; byte_count <= 0;
             frame_ok <= 1; frame_done <= 0;
             spi_command <= 0; spi_value <= 0;
-        end else if (!frame_done) begin
+        end else if (!spi_csn && frame_done) begin
+            spi_shift <= received_byte;
+            bit_count <= 1;
+            byte_count <= 0;
+            frame_ok <= 1;
+            frame_done <= 0;
+            spi_command <= 0;
+            spi_value <= 0;
+        end else if (!spi_csn && !frame_done) begin
             spi_shift <= received_byte;
             if (bit_count == 7) begin
                 case (byte_count)

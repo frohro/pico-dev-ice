@@ -10,6 +10,7 @@ from awg_protocol import (  # noqa: E402
     frequency_to_fcw,
     make_u32_frame,
     parse_status,
+    status_has_ready_fpga,
     validate_amplitude,
 )
 
@@ -45,6 +46,11 @@ class AwgProtocolTests(unittest.TestCase):
         self.assertEqual(state.amplitude, 192)
         self.assertTrue(state.output_enabled)
         self.assertEqual(state.test_mode, "preset")
+
+    def test_status_has_ready_fpga(self):
+        self.assertTrue(status_has_ready_fpga("fpga=1\nout=0\nOK\r\n"))
+        self.assertFalse(status_has_ready_fpga("fpga=0\nout=0\nOK\r\n"))
+        self.assertFalse(status_has_ready_fpga("out=0\nOK\r\n"))
 
 
 if __name__ == "__main__":

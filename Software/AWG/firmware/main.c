@@ -1,12 +1,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
-#include "bsp/board_api.h"
 #include "tusb.h"
 #include "hardware/spi.h"
+#include "pico/bootrom.h"
 #include "pico/stdlib.h"
+
+#include "ice_usb.h"
 
 #include "awg_protocol.h"
 
@@ -15,12 +18,15 @@
 #define AWG_SPI_RX_PIN 4
 #define AWG_SPI_CLK_PIN 6
 #define AWG_SPI_CS_PIN 5
+#define AWG_TR_PIN 28
+#define AWG_REF_PIN 26
 #define AWG_LINE_BUFFER_SIZE 80u
 
 static char line_buffer[AWG_LINE_BUFFER_SIZE];
 static uint8_t line_length;
 static bool ready_message_sent;
 static bool fpga_ready;
+static bool update_prepared;
 static bool output_enabled;
 static uint32_t frequency_hz = 1000u;
 static uint32_t frequency_fcw;
@@ -43,6 +49,9 @@ static bool fpga_write_command(uint8_t command, uint32_t value)
     uint8_t frame[8];
     awg_make_u32_frame(frame, command, value);
 
+    if (!fpga_ready)
+        return false;
+
     gpio_put(AWG_SPI_CS_PIN, 0);
     busy_wait_us_32(1);
     spi_write_blocking(spi0, frame, sizeof(frame));
@@ -53,9 +62,55 @@ static bool fpga_write_command(uint8_t command, uint32_t value)
 
 static void output_set(bool enabled)
 {
+    enabled = enabled && fpga_ready;
     output_enabled = enabled;
-    if (fpga_ready)
-        fpga_write_command(AWG_FPGA_CMD_SET_OUTPUT, enabled ? 1u : 0u);
+    fpga_write_command(AWG_FPGA_CMD_SET_OUTPUT, enabled ? 1u : 0u);
+    if (enabled) {
+        gpio_put(AWG_TR_PIN, 0);
+    } else {
+        sleep_ms(2);
+        gpio_put(AWG_TR_PIN, 1);
+    }
+}
+
+static bool runtime_spi_init(void)
+{
+    gpio_init(AWG_SPI_CS_PIN);
+    gpio_set_dir(AWG_SPI_CS_PIN, GPIO_OUT);
+    gpio_put(AWG_SPI_CS_PIN, 1);
+    spi_init(spi0, AWG_RUNTIME_SPI_BAUD_HZ);
+    gpio_set_function(AWG_SPI_CLK_PIN, GPIO_FUNC_SPI);
+    gpio_set_function(AWG_SPI_TX_PIN, GPIO_FUNC_SPI);
+    gpio_set_function(AWG_SPI_RX_PIN, GPIO_FUNC_SPI);
+    return true;
+}
+
+static bool prepare_fpga_update(void)
+{
+    output_set(false);
+    fpga_ready = false;
+    if (!update_prepared) {
+        spi_deinit(spi0);
+        update_prepared = true;
+    }
+    return true;
+}
+
+static void complete_fpga_update(bool success)
+{
+    update_prepared = false;
+    if (!success || !runtime_spi_init()) {
+        fpga_ready = false;
+        return;
+    }
+
+    fpga_ready = true;
+    output_enabled = false;
+    fpga_write_command(AWG_FPGA_CMD_SET_OUTPUT, 0u);
+    fpga_write_command(AWG_FPGA_CMD_SET_TEST_MODE, test_mode);
+    fpga_write_command(AWG_FPGA_CMD_SET_FREQUENCY, frequency_fcw);
+    fpga_write_command(AWG_FPGA_CMD_SET_WAVEFORM, waveform_id);
+    fpga_write_command(AWG_FPGA_CMD_SET_AMPLITUDE, amplitude);
 }
 
 static void handle_line(char *line)
@@ -70,6 +125,17 @@ static void handle_line(char *line)
                  (unsigned long)frequency_fcw, waveform_id, amplitude,
                  output_enabled, test_mode);
         cdc_write(text);
+    } else if (strcmp(line, "DFU,PREPARE") == 0) {
+        if (prepare_fpga_update())
+            cdc_write("DFU,READY\r\nOK\r\n");
+        else
+            cdc_write("ERROR,DFU busy\r\n");
+    } else if (strcmp(line, "BOOTSEL") == 0 ||
+               strcmp(line, "RESET,BOOTSEL") == 0) {
+        output_set(false);
+        cdc_write("BOOTSEL\r\nOK\r\n");
+        busy_wait_ms(20);
+        reset_usb_boot(0, 0);
     } else if (strncmp(line, "FREQ,", 5) == 0) {
         unsigned long value = strtoul(line + 5, NULL, 10);
         if (value > AWG_MAX_FREQUENCY_HZ) {
@@ -180,23 +246,27 @@ void tud_cdc_line_state_cb(uint8_t itf, bool dtr, bool rts)
 
 void tud_cdc_rx_cb(uint8_t itf) { (void)itf; }
 
+void tud_cdc_line_coding_cb(uint8_t itf, cdc_line_coding_t const *coding)
+{
+    (void)itf;
+    if (coding->bit_rate == 1200u)
+        reset_usb_boot(0, 0);
+}
+
 int main(void)
 {
-    board_init();
-    tusb_init();
-
-    gpio_init(AWG_SPI_CS_PIN);
-    gpio_set_dir(AWG_SPI_CS_PIN, GPIO_OUT);
-    gpio_put(AWG_SPI_CS_PIN, 1);
-    spi_init(spi0, AWG_RUNTIME_SPI_BAUD_HZ);
-    gpio_set_function(AWG_SPI_CLK_PIN, GPIO_FUNC_SPI);
-    gpio_set_function(AWG_SPI_TX_PIN, GPIO_FUNC_SPI);
-    gpio_set_function(AWG_SPI_RX_PIN, GPIO_FUNC_SPI);
+    stdio_init_all();
+    gpio_init(AWG_TR_PIN);
+    gpio_set_dir(AWG_TR_PIN, GPIO_OUT);
+    gpio_put(AWG_TR_PIN, 1);
+    gpio_init(AWG_REF_PIN);
+    gpio_set_dir(AWG_REF_PIN, GPIO_OUT);
+    gpio_put(AWG_REF_PIN, 0);
+    runtime_spi_init();
 
     frequency_fcw = awg_frequency_to_fcw(frequency_hz);
-
-    /* Integration step: load the AWG .bin via stored bitstream or DFU,
-       then set fpga_ready=true. Output remains disabled until then. */
+    ice_usb_set_dfu_callbacks(prepare_fpga_update, complete_fpga_update);
+    ice_usb_init();
 
     for (;;) {
         tud_task();

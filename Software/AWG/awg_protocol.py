@@ -64,3 +64,11 @@ def parse_status(reply: str) -> AwgState:
         output_enabled=fields.get("out", "0") == "1",
         test_mode=test_mode,
     )
+
+
+def status_has_ready_fpga(reply: str) -> bool:
+    for line in reply.splitlines():
+        key, separator, value = line.partition("=")
+        if separator and key.strip() == "fpga":
+            return value.strip() == "1"
+    return False

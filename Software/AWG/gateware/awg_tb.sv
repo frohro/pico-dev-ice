@@ -95,6 +95,21 @@ module awg_tb;
             $fatal(1);
         end
 
+        spi_send_cmd(8'h01, 32'd139810);
+        spi_send_cmd(8'h13, 32'd1);
+        #1000;
+        min_v = 255;
+        max_v = 0;
+        for (i = 0; i < 31000; i = i + 1) begin
+            @(posedge clk);
+            if (dac_data < min_v) min_v = dac_data;
+            if (dac_data > max_v) max_v = dac_data;
+        end
+        if (max_v < 240 || min_v > 15) begin
+            $display("FAIL: 1 kHz sine swing unexpected: min=%0d max=%0d", min_v, max_v);
+            $fatal(1);
+        end
+
         spi_send_cmd(8'h12, 32'd0);
         #500;
         if (dac_data !== 8'h80) begin
