@@ -18563,6 +18563,16 @@
 		)
 		(uuid "561045ea-a21d-4657-b347-cf5564d0ea96")
 	)
+	(text "We need to fix the transformer for the AWG.  It doesn't work below 100 kHz."
+		(exclude_from_sim no)
+		(at 40.132 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "5a43aa80-8bb0-4a08-bf13-d51b56d3cf2f")
+	)
 	(text "Bank 2"
 		(exclude_from_sim no)
 		(at 228.6 41.91 0)
